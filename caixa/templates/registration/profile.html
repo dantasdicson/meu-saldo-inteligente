@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <title>Meu painel | Meu Saldo Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261116-profile-access-card">
+</head>
+<body>
+    {% include "caixa/partials/site_header.html" %}
+    <main class="auth-shell">
+        <section class="auth-card">
+            <p class="eyebrow">SEUS DADOS PESSOAIS</p>
+            <h1>Meu painel</h1>
+            <p class="auth-intro">Mantenha seus dados atualizados. Data de nascimento, telefone e gênero são opcionais. Não solicitamos CPF.</p>
+            <div class="account-username" aria-label="Dados para entrar na sua conta">
+                <span class="account-username-label">LOGIN</span>
+                <strong>{{ request.user.username }}</strong>
+                <span class="account-username-help">Use este login junto com sua senha para entrar.</span>
+            </div>
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="button button-primary" type="submit">Salvar meus dados</button>
+            </form>
+            <p class="auth-switch"><a href="{% url 'caixa:dashboard' %}">Voltar ao painel</a></p>
+            <p class="auth-switch"><a href="{% url 'caixa:trilhas' %}">Acessar trilhas financeiras</a></p>
+        </section>
+    </main>
+</body>
+</html>

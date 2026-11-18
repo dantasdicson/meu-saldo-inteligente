@@ -1,0 +1,155 @@
+{% load static l10n %}
+<header class="topbar dashboard-topbar">
+    <a class="brand" href="{% if request.user.is_authenticated %}{% url 'caixa:dashboard' %}{% else %}{% url 'login' %}{% endif %}" aria-label="Meu Saldo Inteligente, início">
+        <img class="brand-logo" src="{% static 'images/logo-horizontal.png' %}?v=20261115" alt="Meu Saldo Inteligente">
+    </a>
+    <div class="header-account">
+        {% if request.user.is_authenticated %}
+            <a
+                class="header-profile"
+                href="{% url 'caixa:edit_profile' %}"
+                aria-label="Abrir Meu painel de {{ header_profile.full_name|default:request.user.username }}"
+                title="Abrir Meu painel"
+            >
+                <span class="account-avatar" aria-hidden="true">{{ header_profile.full_name|default:request.user.username|first|upper }}</span>
+                <span class="account-action-copy">
+                    <strong>{{ header_profile.full_name|default:request.user.username }}</strong>
+                    <span>Meu painel · {{ header_profile.get_work_profile_display|default:"Perfil financeiro" }}</span>
+                </span>
+            </a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="nav-action nav-action-logout" type="submit">Sair <span aria-hidden="true">↗</span></button>
+            </form>
+        {% else %}
+            <a class="nav-action nav-action-quick" href="{% url 'login' %}">Entrar</a>
+        {% endif %}
+    </div>
+    <section
+        class="market-widget"
+        aria-label="Cotações de mercado"
+        data-market-url="{% url 'caixa:market_summary' %}"
+        data-market-interval="900000"
+    >
+        {% if header_market_data.items and request.user.is_authenticated %}
+            <div class="market-cards">
+                {% for item in header_market_data.items %}
+                    <article class="market-card {% if item.change < 0 %}market-down{% else %}market-up{% endif %}" data-market-symbol="{{ item.symbol }}">
+                        <div class="market-card-heading">
+                            <strong>{{ item.label }}</strong>
+                            {% if item.series %}
+                                <svg class="market-sparkline" viewBox="0 0 100 100" role="img" aria-label="Variação recente">
+                                    <polyline points="{{ item.series }}" />
+                                </svg>
+                            {% endif %}
+                        </div>
+                        <span class="market-value">
+                            {% if item.symbol == '^BVSP' %}{{ item.value|floatformat:item.decimals|localize }} pts{% else %}R$ {{ item.value|floatformat:item.decimals|localize }}{% endif %}
+                        </span>
+                        <span class="market-change">{% if item.change is not None %}{{ item.change|floatformat:2|localize }}%{% else %}—{% endif %}</span>
+                        <time class="market-updated" title="{{ item.name }}">{{ item.updated_at }}</time>
+                    </article>
+                {% endfor %}
+            </div>
+            <p class="market-caption">Ações, ETFs e fundos imobiliários: atualização conforme disponibilidade do provedor (até 15 min). Câmbio: PTAX, última cotação diária. Gráficos: histórico diário de 1 mês.</p>
+            <p class="market-message" role="status" {% if not header_market_data.error %}hidden{% endif %}>{{ header_market_data.error }}</p>
+        {% else %}
+            <p class="market-message" role="status">{{ header_market_data.error }}</p>
+            <p class="market-caption">As cotações aparecem aqui após configurar a chave da API no servidor.</p>
+        {% endif %}
+    </section>
+</header>
+
+<nav class="site-navigation" aria-label="Navegação principal">
+    <div class="site-navigation-inner">
+        <a
+            class="site-nav-link{% if request.resolver_match.url_name == 'dashboard' %} site-nav-link-active{% endif %}"
+            href="{% url 'caixa:dashboard' %}"
+            {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}
+        >Início</a>
+        {% if request.user.is_authenticated %}
+            <a
+                class="site-nav-link{% if request.resolver_match.url_name == 'trilhas' %} site-nav-link-active{% endif %}"
+                href="{% url 'caixa:trilhas' %}"
+                {% if request.resolver_match.url_name == 'trilhas' %}aria-current="page"{% endif %}
+            >Minha trilha</a>
+        {% endif %}
+        <a
+            class="site-nav-link{% if request.resolver_match.url_name == 'retirement_calculator' %} site-nav-link-active{% endif %}"
+            href="{% url 'caixa:retirement_calculator' %}"
+            {% if request.resolver_match.url_name == 'retirement_calculator' %}aria-current="page"{% endif %}
+        >Simular aposentadoria</a>
+        <a
+            class="site-nav-link{% if request.resolver_match.url_name == 'market_glossary' %} site-nav-link-active{% endif %}"
+            href="{% url 'caixa:market_glossary' %}"
+            aria-label="Glossário de siglas do mercado financeiro"
+            {% if request.resolver_match.url_name == 'market_glossary' %}aria-current="page"{% endif %}
+        >Glossário</a>
+    </div>
+</nav>
+
+{% if header_market_data.items and request.user.is_authenticated %}
+    <script>
+        (() => {
+            const widget = document.querySelector('.market-widget');
+            const url = widget.dataset.marketUrl;
+            const refreshInterval = Number(widget.dataset.marketInterval);
+
+            async function refreshMarketData() {
+                try {
+                    const response = await fetch(url, {
+                        headers: {'Accept': 'application/json'},
+                        credentials: 'same-origin'
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !Array.isArray(data.items)) {
+                        throw new Error(data.error || 'A fonte de cotações não respondeu.');
+                    }
+
+                    for (const item of data.items) {
+                        const card = widget.querySelector(
+                            `[data-market-symbol="${CSS.escape(item.symbol)}"]`
+                        );
+                        if (!card) continue;
+
+                        card.classList.toggle('market-down', item.change < 0);
+                        card.classList.toggle('market-up', item.change >= 0);
+                        card.querySelector('.market-value').textContent =
+                            item.symbol === '^BVSP'
+                                ? `${new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0}).format(item.value)} pts`
+                                : `R$ ${new Intl.NumberFormat('pt-BR', {
+                                    minimumFractionDigits: item.decimals,
+                                    maximumFractionDigits: item.decimals
+                                }).format(item.value)}`;
+                        card.querySelector('.market-change').textContent =
+                            item.change === null
+                                ? '—'
+                                : `${new Intl.NumberFormat('pt-BR', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                }).format(item.change)}%`;
+
+                        const chart = card.querySelector('.market-sparkline polyline');
+                        if (chart && item.series) chart.setAttribute('points', item.series);
+                        const updated = card.querySelector('.market-updated');
+                        if (updated) updated.textContent = item.updated_at;
+                    }
+
+                    const message = widget.querySelector('.market-message');
+                    if (message) {
+                        message.textContent = data.error || '';
+                        message.hidden = !data.error;
+                    }
+                } catch {
+                    const message = widget.querySelector('.market-message');
+                    if (message) {
+                        message.textContent = 'Não foi possível atualizar as cotações. Tente novamente mais tarde.';
+                        message.hidden = false;
+                    }
+                }
+            }
+
+            window.setInterval(refreshMarketData, refreshInterval);
+        })();
+    </script>
+{% endif %}

@@ -1,0 +1,83 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Entenda siglas e termos comuns do mercado financeiro, com exemplos simples.">
+    <title>Glossário financeiro | Meu Saldo Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261117-glossary-alignment">
+</head>
+<body>
+    {% include "caixa/partials/site_header.html" %}
+    <main class="app-shell glossary-shell">
+        <section class="journey-intro">
+            <p class="eyebrow">APRENDA NO SEU RITMO</p>
+            <h1>Entenda as <span>siglas do mercado.</span></h1>
+            <p>Encontre explicações em português e exemplos para os termos que aparecem nas notícias e nos investimentos.</p>
+        </section>
+
+        <form class="glossary-search" method="get" role="search">
+            <label for="glossary-query">Qual termo você quer entender?</label>
+            <div class="glossary-search-row">
+                <input
+                    id="glossary-query"
+                    class="form-control"
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Ex.: CDB, Selic, FGC, Ibovespa ou índice futuro"
+                    maxlength="80"
+                >
+                <button class="button button-primary" type="submit">Buscar</button>
+            </div>
+            <p class="field-help">Você também pode buscar pelo significado, como “dólar”, “rendimento” ou “dividendos”.</p>
+        </form>
+
+        <section class="glossary-results" aria-live="polite">
+            {% if terms %}
+                <div class="glossary-list">
+                    {% for term in terms %}
+                        <details class="glossary-item" id="termo-{{ term.term|slugify }}">
+                            <summary class="glossary-summary">
+                                <span class="glossary-summary-main">
+                                    <span class="glossary-category">{{ term.category }}</span>
+                                    <span class="glossary-term">{{ term.term }}</span>
+                                    <span class="glossary-short">{{ term.short }}</span>
+                                </span>
+                                <span class="glossary-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="glossary-details">
+                                {% if term.acronym != term.term %}<p class="glossary-full-name">{{ term.acronym }}</p>{% endif %}
+                                <p>{{ term.explanation }}</p>
+                                <div class="glossary-example">
+                                    <strong>Exemplo</strong>
+                                    <p>{{ term.example }}</p>
+                                </div>
+                                {% if term.term == 'Yield' or term.term == 'DY' %}
+                                    <a class="glossary-context-link" href="{% url 'caixa:retirement_calculator' %}">Ver como aparece na simulação de aposentadoria →</a>
+                                {% endif %}
+                            </div>
+                        </details>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="glossary-empty">
+                    <h2>Não encontramos esse termo</h2>
+                    <p>Tente buscar por uma sigla como ROI ou DY, ou por uma palavra como dólar ou rendimento.</p>
+                    <a href="{% url 'caixa:market_glossary' %}">Ver todos os termos</a>
+                </div>
+            {% endif %}
+        </section>
+        <footer class="trails-footer">
+            <p>Glossário educativo. Os exemplos são simplificados e não constituem recomendação de investimento.</p>
+        </footer>
+    </main>
+</body>
+</html>

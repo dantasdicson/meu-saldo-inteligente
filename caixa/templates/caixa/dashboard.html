@@ -1,0 +1,251 @@
+{% load static l10n %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Organize suas entradas, gastos e saldo do dia com o Meu Saldo Inteligente.">
+    <title>Meu Saldo Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261117-onboarding">
+</head>
+<body>
+    {% include "caixa/partials/site_header.html" %}
+    {% if show_onboarding %}
+        <dialog class="onboarding-dialog" open aria-labelledby="onboarding-title">
+            <div class="onboarding-topline">
+                <span class="eyebrow">BEM-VINDO AO MEU SALDO INTELIGENTE</span>
+                <form method="post" action="{% url 'caixa:complete_onboarding' %}">
+                    {% csrf_token %}
+                    <button class="onboarding-skip" type="submit" name="action" value="skip">
+                        Pular apresentação
+                    </button>
+                </form>
+            </div>
+            <div class="onboarding-steps" aria-live="polite">
+                <section class="onboarding-step" data-onboarding-step>
+                    <span class="onboarding-number">01</span>
+                    <h2 id="onboarding-title" tabindex="-1">Organize sua vida financeira</h2>
+                    <p>Este espaço ajuda você a acompanhar o que entra, o que sai e o que consegue guardar, sem complicar.</p>
+                    <div class="onboarding-actions">
+                        <span class="onboarding-count">Etapa 1 de 3</span>
+                        <button class="button button-primary" type="button" data-onboarding-next>
+                            Continuar <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="onboarding-step" data-onboarding-step>
+                    <span class="onboarding-number">02</span>
+                    <h2 tabindex="-1">Comece pelo seu painel</h2>
+                    <p>Registre entradas e despesas do dia e acompanhe seu saldo. Você também pode separar valores para seus objetivos na caixinha.</p>
+                    <div class="onboarding-actions">
+                        <button class="onboarding-back" type="button" data-onboarding-back>← Voltar</button>
+                        <span class="onboarding-count">Etapa 2 de 3</span>
+                        <button class="button button-primary" type="button" data-onboarding-next>
+                            Continuar <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="onboarding-step" data-onboarding-step>
+                    <span class="onboarding-number">03</span>
+                    <h2 tabindex="-1">Aprenda no seu ritmo</h2>
+                    <p>Na trilha financeira, você encontra lições curtas sobre orçamento, reserva e investimentos, com exemplos e fontes para saber mais.</p>
+                    <div class="onboarding-actions onboarding-final-actions">
+                        <button class="onboarding-back" type="button" data-onboarding-back>← Voltar</button>
+                        <form method="post" action="{% url 'caixa:complete_onboarding' %}">
+                            {% csrf_token %}
+                            <button class="button button-primary" type="submit" name="action" value="start_trail">
+                                Começar minha trilha <span aria-hidden="true">→</span>
+                            </button>
+                        </form>
+                        <form method="post" action="{% url 'caixa:complete_onboarding' %}">
+                            {% csrf_token %}
+                            <button class="onboarding-skip" type="submit" name="action" value="skip">
+                                Ir ao painel
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+            <div class="onboarding-progress" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+        </dialog>
+        <script>
+            (() => {
+                const dialog = document.querySelector('.onboarding-dialog');
+                const steps = [...dialog.querySelectorAll('[data-onboarding-step]')];
+                const indicators = [...dialog.querySelectorAll('.onboarding-progress span')];
+                let currentStep = 0;
+
+                const showStep = (index) => {
+                    currentStep = index;
+                    steps.forEach((step, stepIndex) => {
+                        step.hidden = stepIndex !== currentStep;
+                        indicators[stepIndex].classList.toggle('is-current', stepIndex === currentStep);
+                    });
+                    steps[currentStep].querySelector('h2').focus({ preventScroll: true });
+                };
+
+                dialog.querySelectorAll('[data-onboarding-next]').forEach((button) => {
+                    button.addEventListener('click', () => showStep(currentStep + 1));
+                });
+                dialog.querySelectorAll('[data-onboarding-back]').forEach((button) => {
+                    button.addEventListener('click', () => showStep(currentStep - 1));
+                });
+                showStep(0);
+                if (dialog.open) dialog.close();
+                dialog.showModal();
+            })();
+        </script>
+    {% endif %}
+    <main class="app-shell dashboard-shell">
+        <div class="dashboard-content">
+        <section class="welcome" aria-labelledby="welcome-title">
+            <p class="eyebrow">EDUCAÇÃO FINANCEIRA PARA O SEU DIA A DIA</p>
+            <h1 id="welcome-title">Bom trabalho.<br><span>Como estão suas finanças?</span></h1>
+        </section>
+
+        {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <p class="message message-{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="dashboard-grid">
+            <div class="dashboard-column dashboard-overview">
+                <section class="balance-card" aria-labelledby="balance-title">
+                    <div class="balance-heading">
+                        <span id="balance-title">Saldo líquido de hoje</span>
+                        <span class="balance-icon" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="balance-value">R$ {{ net|floatformat:2|localize }}</p>
+                    <p class="balance-note">O que sobrou depois dos gastos do dia</p>
+                    <div class="balance-breakdown">
+                        <div>
+                            <span class="breakdown-label"><span class="dot dot-income"></span>Entradas</span>
+                            <strong>R$ {{ income|floatformat:2|localize }}</strong>
+                        </div>
+                        <div>
+                            <span class="breakdown-label"><span class="dot dot-expense"></span>Saídas</span>
+                            <strong>R$ {{ expenses|floatformat:2|localize }}</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="history-section" aria-labelledby="history-title">
+                    <div class="section-heading history-heading">
+                        <div>
+                            <p class="eyebrow">ACOMPANHAMENTO</p>
+                            <h2 id="history-title">Movimentos de hoje</h2>
+                        </div>
+                        <span class="movement-count">{{ movements|length }}</span>
+                    </div>
+                    {% if movements %}
+                        <ul class="movement-list">
+                            {% for movement in movements %}
+                                <li class="movement-item">
+                                    <span class="movement-symbol {% if movement.kind == 'income' %}symbol-income{% else %}symbol-expense{% endif %}" aria-hidden="true">
+                                        {% if movement.kind == 'income' %}↑{% else %}↓{% endif %}
+                                    </span>
+                                    <div class="movement-detail">
+                                        <strong>{{ movement.description }}</strong>
+                                        <span>{{ movement.get_kind_display }} · {{ movement.created_at|date:"H:i" }}</span>
+                                    </div>
+                                    <strong class="movement-value {% if movement.kind == 'income' %}value-income{% else %}value-expense{% endif %}">
+                                        {% if movement.kind == 'expense' %}−{% else %}+{% endif %} R$ {{ movement.amount|floatformat:2|localize }}
+                                    </strong>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="empty-state">
+                            <span class="empty-icon" aria-hidden="true">↗</span>
+                            <strong>Seu dia começa por aqui</strong>
+                            <p>Adicione uma entrada ou saída para acompanhar seu saldo.</p>
+                        </div>
+                    {% endif %}
+                </section>
+            </div>
+
+            <div class="dashboard-column dashboard-actions">
+                <section class="entry-card" id="novo-lancamento" aria-labelledby="entry-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MOVIMENTAÇÃO</p>
+                            <h2 id="entry-title">Novo lançamento</h2>
+                        </div>
+                        <span class="section-icon" aria-hidden="true">＋</span>
+                    </div>
+                    <form method="post" class="movement-form" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="movement">
+                        {% if form.non_field_errors %}
+                            <div class="form-errors">{{ form.non_field_errors }}</div>
+                        {% endif %}
+                        <div class="field-row">
+                            <div class="field field-kind">
+                                <label for="{{ form.kind.id_for_label }}">Tipo</label>
+                                {{ form.kind }}
+                                {% for error in form.kind.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            </div>
+                            <div class="field field-amount">
+                                <label for="{{ form.amount.id_for_label }}">Valor (R$)</label>
+                                {{ form.amount }}
+                                {% for error in form.amount.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="{{ form.description.id_for_label }}">O que foi?</label>
+                            {{ form.description }}
+                            {% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <button class="button button-primary" type="submit">Adicionar lançamento <span aria-hidden="true">→</span></button>
+                    </form>
+                </section>
+
+                <section class="reserve-card" aria-labelledby="reserve-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PLANEJE SEUS PRÓXIMOS PASSOS</p>
+                            <h2 id="reserve-title">{{ reserve_title }}</h2>
+                        </div>
+                        <span class="reserve-icon" aria-hidden="true">⌁</span>
+                    </div>
+                    <p class="reserve-copy">{{ reserve_description }}</p>
+                    <div class="reserve-totals">
+                        <div>
+                            <span>Acumulado</span>
+                            <strong>R$ {{ reserve_total|floatformat:2|localize }}</strong>
+                        </div>
+                        <div>
+                            <span>Separado hoje</span>
+                            <strong>R$ {{ reserve_today|floatformat:2|localize }}</strong>
+                        </div>
+                    </div>
+                    <form method="post" class="reserve-form" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="reserve">
+                        <div class="field">
+                            <label for="{{ reserve_form.amount.id_for_label }}">Quanto deseja separar? (R$)</label>
+                            {{ reserve_form.amount }}
+                            {% for error in reserve_form.amount.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <button class="button button-secondary" type="submit">Guardar na caixinha <span aria-hidden="true">→</span></button>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <footer class="app-footer">Organização financeira feita para a vida real.</footer>
+        </div>
+    </main>
+</body>
+</html>

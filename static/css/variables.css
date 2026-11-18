@@ -1,0 +1,15 @@
+:root {
+    color-scheme: light;
+    --ink: #17251e;
+    --muted: #64736a;
+    --paper: #eef2ef;
+    --surface: #ffffff;
+    --line: #d1dbd3;
+    --green: #176b48;
+    --green-deep: #104c34;
+    --green-soft: #e5f1e9;
+    --orange: #bc6545;
+    --orange-soft: #fff0e9;
+    --shadow: 0 12px 28px rgb(24 43 31 / 9%);
+    font-family: "DM Sans", sans-serif;
+}

@@ -1,0 +1,142 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#104c34">
+    <meta name="description" content="Uma jornada de educação financeira para aprender no seu ritmo.">
+    <title>Trilha financeira | Meu Saldo Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261117-trail-illustrations">
+</head>
+<body>
+    {% include "caixa/partials/site_header.html" %}
+    <main class="app-shell trails-shell">
+        <section class="journey-intro">
+            <p class="eyebrow">EDUCAÇÃO FINANCEIRA</p>
+            <h1>Aprenda a cuidar melhor <span>do seu dinheiro.</span></h1>
+            <p>Conteúdos sobre orçamento, reserva de emergência e investimentos, explicados passo a passo.</p>
+        </section>
+
+        <aside class="education-notice" aria-label="Aviso educativo">
+            <strong>Conteúdo educativo, não recomendação de investimento.</strong>
+            <p>Investimentos têm riscos, custos, prazos e regras diferentes. Nenhum garante lucro ou proteção contra a inflação. Consulte fontes oficiais antes de tomar decisões.</p>
+        </aside>
+
+        {% if not started %}
+            <section class="journey-card journey-start">
+                <span class="journey-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                        <path d="M12 7v14m0-14C10.5 5.7 8.5 5 6 5H3v14h3c2.5 0 4.5.7 6 2m0-14c1.5-1.3 3.5-2 6-2h3v14h-3c-2.5 0-4.5.7-6 2" />
+                    </svg>
+                </span>
+                <p class="eyebrow">CONTEÚDO GRATUITO</p>
+                <h2>Vamos começar?</h2>
+                <p>São 11 lições curtas. Leia no seu tempo e avance quando quiser.</p>
+                <div class="journey-meta">
+                    <span>11 lições</span><span aria-hidden="true">·</span><span>Gratuito</span>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-primary journey-button" type="submit" name="action" value="start">
+                        Ver primeira lição <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </section>
+        {% elif completed %}
+            <section class="journey-card journey-complete">
+                <span class="journey-emblem" aria-hidden="true">✓</span>
+                <p class="eyebrow">FIM DAS LIÇÕES</p>
+                <h2>Você concluiu as lições.</h2>
+                <p>Você pode rever os conteúdos ou consultar as fontes oficiais para saber mais.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-primary journey-button" type="submit" name="action" value="restart">
+                        Recomeçar <span aria-hidden="true">↻</span>
+                    </button>
+                </form>
+            </section>
+        {% else %}
+            <section class="journey-progress" aria-label="Progresso da trilha">
+                <div class="progress-label">
+                    <span>LIÇÃO {{ current_step|add:1 }} DE {{ total_steps }}</span>
+                    <span>{{ progress_percent }}% concluído</span>
+                </div>
+                <div class="progress-track">
+                    <span style="width: {{ progress_percent }}%"></span>
+                </div>
+            </section>
+
+            <article class="journey-card lesson-journey">
+                <div class="lesson-kicker">
+                    <span class="journey-emblem journey-emblem-small">{{ lesson_item.trail.number }}</span>
+                    <span>{{ lesson_item.trail.title }}</span>
+                </div>
+                <p class="eyebrow">O QUE VOCÊ PRECISA SABER</p>
+                <h2>{{ lesson_item.lesson.title }}</h2>
+                <figure class="lesson-illustration">
+                    <img
+                        src="{% static lesson_item.lesson.image %}"
+                        alt="{{ lesson_item.lesson.image_alt }}"
+                        width="760"
+                        height="320"
+                    >
+                </figure>
+                <p class="journey-lesson-body">{{ lesson_item.lesson.body }}</p>
+                {% if lesson_item.lesson.sections %}
+                    <div class="lesson-sections">
+                        {% for section in lesson_item.lesson.sections %}
+                            <section>
+                                <h3>{{ section.title }}</h3>
+                                <p>{{ section.body }}</p>
+                            </section>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <div class="lesson-activity">
+                    <strong>Para pensar</strong>
+                    <p>{{ lesson_item.lesson.activity }}</p>
+                </div>
+                <div class="lesson-sources" aria-label="Fontes oficiais">
+                    <a class="source-link" href="{{ lesson_item.lesson.source_url }}" target="_blank" rel="noopener noreferrer">
+                        {{ lesson_item.lesson.source_label }} <span aria-hidden="true">↗</span>
+                    </a>
+                    {% for source in lesson_item.lesson.related_sources %}
+                        <a class="source-link" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
+                            {{ source.label }} <span aria-hidden="true">↗</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <nav class="journey-navigation" aria-label="Navegação das lições">
+                {% if current_step > 0 %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <button class="journey-back" type="submit" name="action" value="previous">← Voltar</button>
+                    </form>
+                {% else %}
+                    <span></span>
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="button button-primary journey-next" type="submit" name="action" value="next">
+                        {% if current_step|add:1 == total_steps %}Concluir lições{% else %}Próxima lição{% endif %}
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </nav>
+        {% endif %}
+
+        <footer class="trails-footer">
+            <p>Material introdutório. Regras, taxas e características podem mudar. Verifique as condições atualizadas nas fontes oficiais.</p>
+            <a href="https://www.gov.br/investidor/pt-br/educacional" target="_blank" rel="noopener noreferrer">Mais materiais da CVM ↗</a>
+        </footer>
+    </main>
+</body>
+</html>

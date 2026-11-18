@@ -1,0 +1,91 @@
+{% load static l10n %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Defina uma meta estimada de patrimônio para sua aposentadoria.">
+    <title>Meta de aposentadoria | Meu Saldo Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261117-market-glossary">
+</head>
+<body>
+    {% include "caixa/partials/site_header.html" %}
+    <main class="app-shell calculator-shell">
+        <section class="journey-intro">
+            <p class="eyebrow">PLANEJAMENTO DE LONGO PRAZO</p>
+            <h1>Planeje sua <span>aposentadoria.</span></h1>
+            <p>Informe sua meta mensal e veja quanto seria necessário em diferentes opções, usando cotações e proventos observados.</p>
+        </section>
+
+        <aside class="education-notice" aria-label="Aviso educativo">
+            <strong>Estimativas com dados observados não são promessa de renda nem recomendação de investimento.</strong>
+            <p>Para ações e fundos, usamos os proventos pagos nos últimos 12 meses e a cotação atual. Para o Tesouro Selic, usamos a Selic divulgada pelo Banco Central e o spread atual do título Tesouro Selic 2031. Rendimentos passados não garantem os futuros; impostos, taxas e inflação não estão incluídos.</p>
+        </aside>
+
+        <section class="calculator-card" aria-labelledby="calculator-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DEFINA SUA META</p>
+                    <h2 id="calculator-title">Quanto gostaria de receber por mês?</h2>
+                </div>
+            </div>
+            <form method="post" class="calculator-form" novalidate>
+                {% csrf_token %}
+                <div class="field">
+                    <label for="{{ form.monthly_income.id_for_label }}">{{ form.monthly_income.label }}</label>
+                    {{ form.monthly_income }}
+                    {% if form.monthly_income.help_text %}<span class="field-help">{{ form.monthly_income.help_text }}</span>{% endif %}
+                    {% for error in form.monthly_income.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <button class="button button-primary" type="submit">Calcular minha meta <span aria-hidden="true">→</span></button>
+            </form>
+
+            {% if monthly_income %}
+                <div class="income-comparison" aria-live="polite">
+                    <div class="income-comparison-heading">
+                        <p class="eyebrow">SUA META: R$ {{ monthly_income|floatformat:2|localize }} POR MÊS</p>
+                        <h2>Quanto seria necessário em cada opção?</h2>
+                    </div>
+                    {% if comparisons %}
+                        <div class="income-comparison-grid">
+                            {% for item in comparisons %}
+                                <article class="income-option">
+                                    <p class="income-option-type">{{ item.asset_type }}</p>
+                                    <h3>{{ item.name }}{% if item.asset_type != "Tesouro Direto" %} <span>({{ item.symbol }})</span>{% endif %}</h3>
+                                    {% if item.asset_type == "Tesouro Direto" %}
+                                        <p>Taxa estimada de <strong>{{ item.annual_yield|floatformat:2|localize }}% ao ano</strong>: Selic de {{ item.selic_rate|floatformat:2|localize }}% a.a. + spread de {{ item.spread|floatformat:2|localize }}% a.a.</p>
+                                        <p>Referência de patrimônio: <strong>R$ {{ item.estimated_capital|floatformat:2|localize }}</strong></p>
+                                        <p class="income-option-detail">Selic consultada em {{ item.rate_date }}; taxa do título com data-base {{ item.treasury_date }}.</p>
+                                    {% else %}
+                                        <p>Proventos pagos em 12 meses: <strong>R$ {{ item.distribution_per_share_12m|floatformat:2|localize }}</strong> por cota/ação. O <a class="calculator-glossary-link" href="{% url 'caixa:market_glossary' %}?q=yield" aria-label="Entenda o termo yield">yield histórico</a> sobre a cotação atual é <strong>{{ item.annual_yield|floatformat:2|localize }}%</strong>.</p>
+                                        <p>Estimativa: <strong>{{ item.units|localize }} {{ item.unit_label }}</strong>, cerca de <strong>R$ {{ item.estimated_capital|floatformat:2|localize }}</strong>.</p>
+                                        <p class="income-option-detail">Cotação consultada em {{ item.source_date }}: R$ {{ item.current_price|floatformat:2|localize }}. Período dos proventos: {{ item.period_start }} a {{ item.period_end }}. Média histórica: R$ {{ item.estimated_monthly_income|floatformat:2|localize }}/mês — não significa pagamento mensal regular.</p>
+                                    {% endif %}
+                                </article>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="income-comparison-empty">Não foi possível montar as estimativas com os dados de mercado disponíveis.</p>
+                    {% endif %}
+                    {% if comparison_errors %}
+                        <details class="income-data-notes">
+                            <summary>Dados indisponíveis ou limitações da consulta</summary>
+                            {% for error in comparison_errors %}<p>{{ error }}</p>{% endfor %}
+                        </details>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </section>
+
+        <footer class="trails-footer">
+            <p>Fontes: <a href="https://brapi.dev/docs/acoes/dividendos" target="_blank" rel="noopener noreferrer">proventos de ações</a>, <a href="https://brapi.dev/docs/fiis/dividendos" target="_blank" rel="noopener noreferrer">rendimentos de FIIs</a>, <a href="https://brapi.dev/docs/acoes/cotacao" target="_blank" rel="noopener noreferrer">cotações</a> e <a href="https://brapi.dev/docs/tesouro-direto/indicadores" target="_blank" rel="noopener noreferrer">taxa do Tesouro Direto</a> via brapi.dev; <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicotaxasjuros" target="_blank" rel="noopener noreferrer">taxa Selic</a> via Banco Central. Os valores são brutos, aproximados e não consideram inflação, impostos, custos, variação de preços ou irregularidade dos pagamentos. Tesouro Selic não paga renda mensal automática; para obter dinheiro mensalmente, seria necessário fazer resgates, sujeitos às regras e aos preços vigentes.</p>
+        </footer>
+    </main>
+</body>
+</html>

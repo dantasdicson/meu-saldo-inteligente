@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <title>Criar conta | Meu Saldo Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261116-shared-navigation">
+</head>
+<body>
+    {% include "caixa/partials/site_header.html" %}
+    <main class="auth-shell">
+        <section class="auth-card">
+            <p class="eyebrow">COMECE POR VOCÊ</p>
+            <h1>Crie sua conta</h1>
+            <p class="auth-intro">As trilhas são para todos. Seu perfil ajuda a adaptar a organização do caixa.</p>
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+                {% for field in form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<span class="field-help">{{ field.help_text|safe }}</span>{% endif %}
+                        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="button button-primary" type="submit">Criar conta</button>
+            </form>
+            <p class="auth-switch">Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+        </section>
+    </main>
+</body>
+</html>
