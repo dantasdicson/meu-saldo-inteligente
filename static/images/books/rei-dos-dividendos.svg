@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração temática sobre dividendos, não é a capa oficial do livro</title>
+  <rect width="180" height="240" rx="8" fill="#173f35"/>
+  <path d="M0 180 44 151l26 15 37-54 25 22 48-69v175H0Z" fill="#287c56"/>
+  <path d="M0 204 48 170l30 17 35-40 29 18 38-33v108H0Z" fill="#d4aa4d"/>
+  <path d="M26 137h17v37H26zm33-23h17v46H59zm33-25h17v54H92zm33-24h17v55h-17z" fill="#f3e8c8"/>
+  <path d="m27 116 38-23 32 7 46-44 19 8" fill="none" stroke="#f3e8c8" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <text x="13" y="28" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">O REI DOS</text>
+  <text x="13" y="46" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">DIVIDENDOS</text>
+  <text x="13" y="225" fill="#173f35" font-family="Arial,sans-serif" font-size="10" font-weight="700">LUIZ BARSI FILHO</text>
+</svg>

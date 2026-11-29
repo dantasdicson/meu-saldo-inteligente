@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para A Psicologia Financeira</title>
+  <rect width="180" height="240" rx="8" fill="#163b56"/>
+  <circle cx="138" cy="45" r="44" fill="#e5aa54"/>
+  <path d="M0 158 57 97l43 38 38-42 42 39v108H0Z" fill="#3c7b78"/>
+  <path d="M0 187 68 126l44 37 37-30 31 24v83H0Z" fill="#b9c9a8"/>
+  <text x="15" y="33" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">A PSICOLOGIA</text>
+  <text x="15" y="51" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">FINANCEIRA</text>
+  <text x="15" y="220" fill="#163b56" font-family="Arial,sans-serif" font-size="10" font-weight="700">MORGAN HOUSEL</text>
+</svg>

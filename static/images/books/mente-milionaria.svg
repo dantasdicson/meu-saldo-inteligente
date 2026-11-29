@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para Os Segredos da Mente Milionária</title>
+  <rect width="180" height="240" rx="8" fill="#7b243c"/>
+  <circle cx="90" cy="142" r="68" fill="#e8bd67"/>
+  <path d="M45 145c0-25 20-45 45-45s45 20 45 45v32H45Z" fill="#fff0cf"/>
+  <path d="M69 142c0-12 9-21 21-21s21 9 21 21v34H69Z" fill="#7b243c"/>
+  <path d="M81 148h18v28H81Z" fill="#e8bd67"/>
+  <text x="14" y="29" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">OS SEGREDOS DA</text>
+  <text x="14" y="44" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">MENTE MILIONÁRIA</text>
+  <text x="14" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">T. HARV EKER</text>
+</svg>

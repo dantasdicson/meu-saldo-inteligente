@@ -15,6 +15,7 @@ class AccountService:
         user,
         full_name,
         work_profile,
+        monthly_income_range='',
         phone='',
         gender='',
         birth_date=None,
@@ -24,6 +25,7 @@ class AccountService:
             user=user,
             full_name=full_name,
             work_profile=work_profile,
+            monthly_income_range=monthly_income_range,
             phone=phone,
             gender=gender,
             birth_date=birth_date,
@@ -79,10 +81,10 @@ class FinanceService:
         if profile is None:
             return {
                 'description_placeholder': 'Ex.: renda, mercado, transporte',
-                'reserve_title': 'Caixinha de objetivos',
+                'reserve_title': 'Reserva de emergência',
                 'reserve_description': (
-                    'Separe um valor para seus planos ou imprevistos. '
-                    'Você escolhe quanto guardar.'
+                    'Acompanhe os valores que você está formando para lidar '
+                    'com imprevistos sem comprometer despesas essenciais.'
                 ),
             }
 
@@ -91,40 +93,51 @@ class FinanceService:
                 'description_placeholder': (
                     'Ex.: corrida, combustível, pedágio'
                 ),
-                'reserve_title': 'Caixinha de manutenção',
+                'reserve_title': 'Reserva de emergência',
                 'reserve_description': (
-                    'Separe um valor para cuidar do veículo: óleo, pneus '
-                    'e imprevistos.'
+                    'Acompanhe o valor que está formando para imprevistos, '
+                    'como um reparo urgente no veículo. Manutenção prevista '
+                    'pode ficar em um objetivo separado.'
                 ),
             },
             UserProfile.WorkProfile.SELF_EMPLOYED: {
                 'description_placeholder': (
                     'Ex.: serviço, material, transporte'
                 ),
-                'reserve_title': 'Reserva para sua atividade',
+                'reserve_title': 'Reserva de emergência',
                 'reserve_description': (
-                    'Separe um valor para materiais, ferramentas e '
-                    'imprevistos do trabalho.'
+                    'Acompanhe o valor que está formando para imprevistos '
+                    'essenciais pessoais ou do trabalho.'
                 ),
             },
             UserProfile.WorkProfile.EMPLOYEE: {
                 'description_placeholder': (
                     'Ex.: salário, transporte, alimentação'
                 ),
-                'reserve_title': 'Caixinha para imprevistos',
+                'reserve_title': 'Reserva de emergência',
                 'reserve_description': (
-                    'Separe um valor para despesas inesperadas. '
-                    'Você escolhe quanto guardar.'
+                    'Acompanhe os valores que você está formando para lidar '
+                    'com imprevistos sem comprometer despesas essenciais.'
+                ),
+            },
+            UserProfile.WorkProfile.UNEMPLOYED: {
+                'description_placeholder': (
+                    'Ex.: renda eventual, contas, alimentação'
+                ),
+                'reserve_title': 'Reserva de emergência',
+                'reserve_description': (
+                    'Acompanhe os valores que você está formando para lidar '
+                    'com imprevistos sem comprometer despesas essenciais.'
                 ),
             },
             UserProfile.WorkProfile.PERSONAL: {
                 'description_placeholder': (
                     'Ex.: renda, mercado, transporte'
                 ),
-                'reserve_title': 'Caixinha de objetivos',
+                'reserve_title': 'Reserva de emergência',
                 'reserve_description': (
-                    'Separe um valor para seus planos ou imprevistos. '
-                    'Você escolhe quanto guardar.'
+                    'Acompanhe os valores que você está formando para lidar '
+                    'com imprevistos sem comprometer despesas essenciais.'
                 ),
             },
         }

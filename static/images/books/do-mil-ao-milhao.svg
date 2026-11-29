@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para Do Mil ao Milhão</title>
+  <rect width="180" height="240" rx="8" fill="#162d38"/>
+  <path d="M0 190 44 156l30 19 42-74 26 35 38-62v166H0Z" fill="#138e73"/>
+  <path d="M0 210 51 174l31 20 38-59 31 26 29-34v113H0Z" fill="#f0bc43"/>
+  <circle cx="135" cy="54" r="24" fill="#fff0c4"/>
+  <text x="14" y="34" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">DO MIL AO</text>
+  <text x="14" y="54" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">MILHÃO</text>
+  <text x="14" y="74" fill="#fff" font-family="Arial,sans-serif" font-size="7">SEM CORTAR O CAFEZINHO</text>
+  <text x="14" y="226" fill="#162d38" font-family="Arial,sans-serif" font-size="9" font-weight="700">THIAGO NIGRO</text>
+</svg>

@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/variables.css' %}">
     <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261117-onboarding">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261118-reserve-calculation">
 </head>
 <body>
     {% include "caixa/partials/site_header.html" %}
@@ -31,7 +31,7 @@
                 <section class="onboarding-step" data-onboarding-step>
                     <span class="onboarding-number">01</span>
                     <h2 id="onboarding-title" tabindex="-1">Organize sua vida financeira</h2>
-                    <p>Este espaço ajuda você a acompanhar o que entra, o que sai e o que consegue guardar, sem complicar.</p>
+                    <p>Registre entradas e saídas do dia para ver a diferença entre elas e entender o resultado do seu dia.</p>
                     <div class="onboarding-actions">
                         <span class="onboarding-count">Etapa 1 de 3</span>
                         <button class="button button-primary" type="button" data-onboarding-next>
@@ -41,8 +41,8 @@
                 </section>
                 <section class="onboarding-step" data-onboarding-step>
                     <span class="onboarding-number">02</span>
-                    <h2 tabindex="-1">Comece pelo seu painel</h2>
-                    <p>Registre entradas e despesas do dia e acompanhe seu saldo. Você também pode separar valores para seus objetivos na caixinha.</p>
+                    <h2 tabindex="-1">Acompanhe sua reserva à parte</h2>
+                    <p>Na reserva de emergência, acompanhe o valor que está formando para imprevistos. Esse registro é separado das entradas e saídas do dia e não movimenta dinheiro entre contas.</p>
                     <div class="onboarding-actions">
                         <button class="onboarding-back" type="button" data-onboarding-back>← Voltar</button>
                         <span class="onboarding-count">Etapa 2 de 3</span>
@@ -54,7 +54,7 @@
                 <section class="onboarding-step" data-onboarding-step>
                     <span class="onboarding-number">03</span>
                     <h2 tabindex="-1">Aprenda no seu ritmo</h2>
-                    <p>Na trilha financeira, você encontra lições curtas sobre orçamento, reserva e investimentos, com exemplos e fontes para saber mais.</p>
+                    <p>Na trilha financeira, você encontra lições curtas sobre orçamento, reserva e investimentos, com fontes confiáveis. Ao concluir as lições, você também poderá consultar sugestões de livros para continuar aprendendo.</p>
                     <div class="onboarding-actions onboarding-final-actions">
                         <button class="onboarding-back" type="button" data-onboarding-back>← Voltar</button>
                         <form method="post" action="{% url 'caixa:complete_onboarding' %}">
@@ -107,8 +107,9 @@
     <main class="app-shell dashboard-shell">
         <div class="dashboard-content">
         <section class="welcome" aria-labelledby="welcome-title">
-            <p class="eyebrow">EDUCAÇÃO FINANCEIRA PARA O SEU DIA A DIA</p>
-            <h1 id="welcome-title">Bom trabalho.<br><span>Como estão suas finanças?</span></h1>
+            <p class="eyebrow">ORGANIZAÇÃO FINANCEIRA DO DIA A DIA</p>
+            <h1 id="welcome-title">Vamos organizar<br><span>seu dinheiro?</span></h1>
+            <p class="dashboard-welcome-help">Registre o que entrou e saiu hoje. Depois, anote à parte o que você guardou.</p>
         </section>
 
         {% if messages %}
@@ -123,18 +124,18 @@
             <div class="dashboard-column dashboard-overview">
                 <section class="balance-card" aria-labelledby="balance-title">
                     <div class="balance-heading">
-                        <span id="balance-title">Saldo líquido de hoje</span>
+                        <span id="balance-title">Resultado de hoje</span>
                         <span class="balance-icon" aria-hidden="true">↗</span>
                     </div>
                     <p class="balance-value">R$ {{ net|floatformat:2|localize }}</p>
-                    <p class="balance-note">O que sobrou depois dos gastos do dia</p>
+                    <p class="balance-note">Entradas registradas menos saídas registradas hoje.</p>
                     <div class="balance-breakdown">
                         <div>
-                            <span class="breakdown-label"><span class="dot dot-income"></span>Entradas</span>
+                            <span class="breakdown-label"><span class="dot dot-income"></span>Entradas de hoje</span>
                             <strong>R$ {{ income|floatformat:2|localize }}</strong>
                         </div>
                         <div>
-                            <span class="breakdown-label"><span class="dot dot-expense"></span>Saídas</span>
+                            <span class="breakdown-label"><span class="dot dot-expense"></span>Saídas de hoje</span>
                             <strong>R$ {{ expenses|floatformat:2|localize }}</strong>
                         </div>
                     </div>
@@ -144,7 +145,7 @@
                     <div class="section-heading history-heading">
                         <div>
                             <p class="eyebrow">ACOMPANHAMENTO</p>
-                            <h2 id="history-title">Movimentos de hoje</h2>
+                            <h2 id="history-title">Lançamentos de hoje</h2>
                         </div>
                         <span class="movement-count">{{ movements|length }}</span>
                     </div>
@@ -169,7 +170,7 @@
                         <div class="empty-state">
                             <span class="empty-icon" aria-hidden="true">↗</span>
                             <strong>Seu dia começa por aqui</strong>
-                            <p>Adicione uma entrada ou saída para acompanhar seu saldo.</p>
+                            <p>Registre um valor recebido ou gasto para acompanhar o resultado do dia.</p>
                         </div>
                     {% endif %}
                 </section>
@@ -180,10 +181,11 @@
                     <div class="section-heading">
                         <div>
                             <p class="eyebrow">MOVIMENTAÇÃO</p>
-                            <h2 id="entry-title">Novo lançamento</h2>
+                            <h2 id="entry-title">Registrar entrada ou saída</h2>
                         </div>
                         <span class="section-icon" aria-hidden="true">＋</span>
                     </div>
+                    <p class="dashboard-card-help">Registre cada valor recebido ou gasto uma vez. Escolha o tipo, informe o valor e descreva o que foi.</p>
                     <form method="post" class="movement-form" novalidate>
                         {% csrf_token %}
                         <input type="hidden" name="action" value="movement">
@@ -203,7 +205,7 @@
                             </div>
                         </div>
                         <div class="field">
-                            <label for="{{ form.description.id_for_label }}">O que foi?</label>
+                            <label for="{{ form.description.id_for_label }}">Descrição</label>
                             {{ form.description }}
                             {% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
                         </div>
@@ -211,34 +213,39 @@
                     </form>
                 </section>
 
-                <section class="reserve-card" aria-labelledby="reserve-title">
+                <section class="reserve-card" id="caixinha" aria-labelledby="reserve-title">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">PLANEJE SEUS PRÓXIMOS PASSOS</p>
+                            <p class="eyebrow">SE PREPARE PARA IMPREVISTOS</p>
                             <h2 id="reserve-title">{{ reserve_title }}</h2>
                         </div>
                         <span class="reserve-icon" aria-hidden="true">⌁</span>
                     </div>
                     <p class="reserve-copy">{{ reserve_description }}</p>
+                    <button class="reserve-intro-trigger" type="button" aria-haspopup="dialog" aria-controls="reserve-intro-dialog">
+                        {% if reserve_intro_completed %}Rever como funciona{% else %}Conheça sua reserva de emergência{% endif %}
+                        <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="reserve-note">A caixinha só registra o valor; não transfere dinheiro. Se ele saiu da conta que você acompanha, registre também uma saída para incluí-lo no resultado do dia.</p>
                     <div class="reserve-totals">
                         <div>
-                            <span>Acumulado</span>
+                            <span>Total registrado</span>
                             <strong>R$ {{ reserve_total|floatformat:2|localize }}</strong>
                         </div>
                         <div>
-                            <span>Separado hoje</span>
+                            <span>Registrado hoje</span>
                             <strong>R$ {{ reserve_today|floatformat:2|localize }}</strong>
                         </div>
                     </div>
                     <form method="post" class="reserve-form" novalidate>
                         {% csrf_token %}
                         <input type="hidden" name="action" value="reserve">
-                        <div class="field">
-                            <label for="{{ reserve_form.amount.id_for_label }}">Quanto deseja separar? (R$)</label>
+                        <div class="field" id="caixinha-form">
+                            <label for="{{ reserve_form.amount.id_for_label }}">Quanto você quer guardar? (R$)</label>
                             {{ reserve_form.amount }}
                             {% for error in reserve_form.amount.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
                         </div>
-                        <button class="button button-secondary" type="submit">Guardar na caixinha <span aria-hidden="true">→</span></button>
+                        <button class="button button-secondary" type="submit">Registrar na caixinha <span aria-hidden="true">→</span></button>
                     </form>
                 </section>
             </div>
@@ -247,5 +254,97 @@
         <footer class="app-footer">Organização financeira feita para a vida real.</footer>
         </div>
     </main>
+    <dialog class="onboarding-dialog reserve-intro-dialog" id="reserve-intro-dialog" aria-labelledby="reserve-intro-title">
+        <div class="onboarding-topline">
+            <span class="eyebrow">SUA RESERVA DE EMERGÊNCIA</span>
+            <button class="onboarding-skip" type="button" data-reserve-close>Fechar</button>
+        </div>
+        <div class="onboarding-steps" aria-live="polite">
+            <section class="onboarding-step" data-reserve-step>
+                <span class="onboarding-number">01</span>
+                <h2 id="reserve-intro-title" tabindex="-1">Para que serve?</h2>
+                <p>É um valor guardado para despesas essenciais e inesperadas, como uma urgência de saúde, um conserto necessário ou um período com menos renda. Ela ajuda a evitar que um imprevisto vire uma dívida.</p>
+                <div class="onboarding-actions">
+                    <span class="onboarding-count">Etapa 1 de 4</span>
+                    <button class="button button-primary" type="button" data-reserve-next>Continuar <span aria-hidden="true">→</span></button>
+                </div>
+            </section>
+            <section class="onboarding-step" data-reserve-step>
+                <span class="onboarding-number">02</span>
+                <h2 tabindex="-1">Comece pelas despesas essenciais</h2>
+                <p>Some o que você precisa pagar em um mês para manter o básico: moradia, alimentação, água, luz, transporte, saúde e outras contas indispensáveis. Use seus gastos reais como base, não o salário bruto.</p>
+                <div class="onboarding-actions">
+                    <button class="onboarding-back" type="button" data-reserve-back>← Voltar</button>
+                    <span class="onboarding-count">Etapa 2 de 4</span>
+                    <button class="button button-primary" type="button" data-reserve-next>Continuar <span aria-hidden="true">→</span></button>
+                </div>
+            </section>
+            <section class="onboarding-step" data-reserve-step>
+                <span class="onboarding-number">03</span>
+                <h2 tabindex="-1">Calcule uma referência</h2>
+                <p>Uma referência bastante usada é guardar o equivalente a seis meses das despesas essenciais. Não é uma regra fixa: a meta depende da estabilidade da renda, dos dependentes e da realidade de cada pessoa. Com renda variável, pode fazer sentido planejar um período maior.</p>
+                <div class="reserve-calculation">
+                    <span>Despesas essenciais por mês × meses de proteção</span>
+                    <strong>R$ 2.000 × 6 = R$ 12.000</strong>
+                    <small>Exemplo: quem gasta R$ 2.000 por mês no essencial teria R$ 12.000 como referência para seis meses.</small>
+                </div>
+                <p class="reserve-calculation-tip">Se R$ 12.000 parecer distante, defina uma primeira meta menor e construa a reserva aos poucos.</p>
+                <div class="reserve-learning-sources" aria-label="Fontes para aprender mais">
+                    <a href="https://borainvestir.b3.com.br/videos/reserva-de-emergencia-como-ter-uma-e-quando-usa-la-bora-investir/" target="_blank" rel="noopener noreferrer">B3: reserva de emergência <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.gov.br/investidor/pt-br/educacional" target="_blank" rel="noopener noreferrer">Portal do Investidor (CVM) <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="onboarding-actions">
+                    <button class="onboarding-back" type="button" data-reserve-back>← Voltar</button>
+                    <span class="onboarding-count">Etapa 3 de 4</span>
+                    <button class="button button-primary" type="button" data-reserve-next>Continuar <span aria-hidden="true">→</span></button>
+                </div>
+            </section>
+            <section class="onboarding-step" data-reserve-step>
+                <span class="onboarding-number">04</span>
+                <h2 tabindex="-1">Priorize acesso e cuidado</h2>
+                <p>Uma reserva costuma precisar estar disponível quando surge o imprevisto e não deve depender de vender algo que pode oscilar muito. Compare liquidez, riscos, custos e regras. Aqui no aplicativo, você registra o que guardou, mas não movimenta dinheiro de verdade.</p>
+                <div class="onboarding-actions onboarding-final-actions">
+                    <button class="onboarding-back" type="button" data-reserve-back>← Voltar</button>
+                    <span class="onboarding-count">Etapa 4 de 4</span>
+                    <form method="post" action="{% url 'caixa:complete_reserve_intro' %}">
+                        {% csrf_token %}
+                        <button class="button button-primary" type="submit">Entendi, ir para minha reserva <span aria-hidden="true">→</span></button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="onboarding-progress" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </dialog>
+    <script>
+        (() => {
+            const dialog = document.querySelector('#reserve-intro-dialog');
+            const steps = [...dialog.querySelectorAll('[data-reserve-step]')];
+            const indicators = [...dialog.querySelectorAll('.onboarding-progress span')];
+            let currentStep = 0;
+
+            const showStep = (index) => {
+                currentStep = index;
+                steps.forEach((step, stepIndex) => {
+                    step.hidden = stepIndex !== currentStep;
+                    indicators[stepIndex].classList.toggle('is-current', stepIndex === currentStep);
+                });
+                steps[currentStep].querySelector('h2').focus({ preventScroll: true });
+            };
+
+            document.querySelector('.reserve-intro-trigger').addEventListener('click', () => {
+                showStep(0);
+                dialog.showModal();
+            });
+            dialog.querySelectorAll('[data-reserve-next]').forEach((button) => {
+                button.addEventListener('click', () => showStep(currentStep + 1));
+            });
+            dialog.querySelectorAll('[data-reserve-back]').forEach((button) => {
+                button.addEventListener('click', () => showStep(currentStep - 1));
+            });
+            dialog.querySelector('[data-reserve-close]').addEventListener('click', () => dialog.close());
+        })();
+    </script>
 </body>
 </html>

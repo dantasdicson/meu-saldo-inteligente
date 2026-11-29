@@ -3,11 +3,12 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 
 from .market_data import get_market_summary, get_retirement_comparisons
 from .services import FinanceService
-from .trilhas import TRILHAS
+from .trilhas import BOOK_RECOMMENDATIONS, TRILHAS
 from .forms import (
     MovementForm,
     RetirementIncomeForm,
@@ -69,6 +70,20 @@ def complete_onboarding(request):
 
 
 @login_required
+def complete_reserve_intro(request):
+    if request.method != 'POST':
+        return redirect('caixa:dashboard')
+
+    profile, _ = UserProfile.objects.get_or_create(
+        user=request.user,
+        defaults={'work_profile': UserProfile.WorkProfile.PERSONAL},
+    )
+    profile.emergency_reserve_intro_completed = True
+    profile.save(update_fields=['emergency_reserve_intro_completed'])
+    return redirect(f'{reverse("caixa:dashboard")}#caixinha')
+
+
+@login_required
 def learning_trails(request):
     lessons = [
         {'trail': trail, 'lesson': lesson}
@@ -107,6 +122,7 @@ def learning_trails(request):
         {
             'started': current_step is not None,
             'completed': current_step == len(lessons),
+            'book_recommendations': BOOK_RECOMMENDATIONS,
             'current_step': current_step,
             'total_steps': len(lessons),
             'lesson_item': (
@@ -189,17 +205,22 @@ def dashboard(request):
 
     form = MovementForm()
     reserve_form = ReserveContributionForm()
+    reserve_form.auto_id = 'id_reserve_%s'
 
     if request.method == 'POST':
         if request.POST.get('action') == 'reserve':
             reserve_form = ReserveContributionForm(request.POST)
+            reserve_form.auto_id = 'id_reserve_%s'
             if reserve_form.is_valid():
                 contribution = reserve_form.save(commit=False)
                 FinanceService.record_reserve_contribution(
                     user=request.user,
                     contribution=contribution,
                 )
-                messages.success(request, 'Valor separado para a manutenção.')
+                messages.success(
+                    request,
+                    'Valor registrado na sua caixinha.',
+                )
                 return redirect('caixa:dashboard')
         else:
             form = MovementForm(request.POST)
@@ -236,6 +257,10 @@ def dashboard(request):
             'profile': profile,
             'show_onboarding': (
                 profile is not None and not profile.onboarding_completed
+            ),
+            'reserve_intro_completed': (
+                profile is not None
+                and profile.emergency_reserve_intro_completed
             ),
             'is_app_driver': is_app_driver,
             **profile_settings,

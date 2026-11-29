@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de necessidades e pesquisa | Meu Saldo Inteligente</title>
+<style>
+  @page { size: A4; margin: 17mm 17mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #17243b; font: 10pt/1.45 "Segoe UI", Arial, sans-serif; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { font-size: 30pt; line-height: 1.08; letter-spacing: -.5pt; margin-bottom: 12pt; }
+  h2 { color: #153f8a; font-size: 18pt; line-height: 1.2; margin-bottom: 11pt; }
+  h3 { color: #153f8a; font-size: 11pt; margin: 13pt 0 5pt; }
+  p { margin-bottom: 7pt; }
+  ul, ol { margin: 4pt 0 9pt; padding-left: 19pt; }
+  li { margin-bottom: 4pt; }
+  .page { page-break-after: always; min-height: 260mm; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { color: #2861ba; font-size: 9pt; font-weight: 700; letter-spacing: 1.1pt; text-transform: uppercase; }
+  .cover { display: flex; flex-direction: column; justify-content: center; padding: 8mm 4mm; }
+  .cover .subtitle { color: #52617a; font-size: 15pt; max-width: 145mm; }
+  .rule { width: 35mm; height: 4px; background: #3478db; margin: 19pt 0; }
+  .meta { color: #52617a; font-size: 10pt; margin-top: 16pt; }
+  .callout { background: #eef4ff; border-left: 4px solid #3478db; border-radius: 3px; padding: 10pt 12pt; margin: 10pt 0; }
+  .warning { background: #fff6e8; border-left-color: #e29b26; }
+  .small { color: #58667c; font-size: 8.5pt; }
+  .tag { color: #2056a4; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin: 8pt 0 10pt; font-size: 8.7pt; }
+  th { background: #eaf1fc; color: #173a72; text-align: left; }
+  th, td { border: 1px solid #cbd5e3; padding: 6pt 7pt; vertical-align: top; }
+  .questions { margin-top: 4pt; }
+  .questions li { padding-left: 2pt; margin-bottom: 5pt; }
+  .field { border-bottom: 1px solid #bdc9d8; display: inline-block; min-width: 35mm; height: 13pt; }
+  .photo { display: block; width: 100%; height: auto; max-height: 118mm; object-fit: contain; margin: 9pt auto; border: 1px solid #d5dce7; }
+  .caption { color: #58667c; font-size: 8.5pt; text-align: center; margin: 5pt 0 9pt; }
+  .checklist li { list-style-type: "☐  "; padding-left: 2pt; }
+  .footer { position: absolute; bottom: 0; color: #8490a2; font-size: 7.5pt; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="eyebrow">Guia de campo e necessidades do projeto</div>
+  <div class="rule"></div>
+  <h1>Meu Saldo<br>Inteligente</h1>
+  <p class="subtitle">Um roteiro prático para investigar necessidades, conversar com participantes, aplicar um questionário e produzir um registro fotográfico responsável.</p>
+  <div class="callout">
+    <strong>Plano informado:</strong> entrevistas com Anthony, Raphael Pinto e uma terceira pessoa; questionário on-line para cerca de 10 participantes; registro fotográfico relacionado à investigação da comunidade.
+  </div>
+  <p>Este documento ajuda a organizar a coleta e transformar evidências em necessidades e melhorias do projeto. Ele não substitui as orientações da tutoria ou da instituição.</p>
+  <p class="meta">UFBRA · Engenharia e TI<br>Projeto extensionista: Educação financeira digital para trabalhadores<br>Preparado em 18 de novembro de 2026</p>
+  <p class="footer">Documento de orientação — atualizar após cada atividade e registrar somente fatos observados ou relatados.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">01 · Ponto de partida</div>
+  <h2>Objetivo e necessidades a investigar</h2>
+  <p>O Meu Saldo Inteligente é uma aplicação web de educação financeira e organização do caixa de atividades profissionais. O contexto do projeto aponta dificuldades possíveis para controlar entradas e gastos, separar dinheiro do trabalho e da vida pessoal e encontrar orientações financeiras simples. Essas são <strong>hipóteses de partida</strong>: as conversas e respostas devem mostrar se fazem sentido para as pessoas participantes.</p>
+  <div class="callout"><strong>Objetivo da coleta:</strong> compreender como as pessoas organizam seus ganhos e despesas, quais dificuldades enfrentam, como usam o celular no trabalho e que tipo de apoio seria realmente útil. Usar as evidências para priorizar e avaliar a solução.</div>
+  <h3>O que já existe no protótipo</h3>
+  <ul>
+    <li>Painel para registrar manualmente entradas e gastos e consultar totais do dia.</li>
+    <li>Registro manual de valores na reserva de emergência; o aplicativo não movimenta dinheiro nem calcula percentuais automaticamente.</li>
+    <li>Trilhas de educação financeira e exemplos que podem variar conforme o perfil informado.</li>
+    <li>Aplicação Django com contas de usuário e dados associados à conta autenticada.</li>
+  </ul>
+  <p>Isso descreve funcionalidades existentes, não comprova que sejam fáceis de usar ou que resolvam as necessidades da comunidade. Essa avaliação depende de escuta e testes com participantes.</p>
+  <h3>Necessidades e requisitos a validar</h3>
+  <table>
+    <thead><tr><th>Necessidade possível</th><th>Pergunta de validação</th><th>Resposta de produto a considerar</th></tr></thead>
+    <tbody>
+      <tr><td>Registrar ganhos e despesas sem interromper a rotina</td><td>Como e quando a pessoa registra hoje? O que dificulta?</td><td>Fluxo curto, linguagem simples e uso confortável no celular.</td></tr>
+      <tr><td>Entender quanto entrou, quanto saiu e o resultado do período</td><td>Quais valores ou períodos ajudam na tomada de decisão?</td><td>Totais claros, período explícito e cálculos explicados.</td></tr>
+      <tr><td>Organizar uma reserva para imprevistos</td><td>A pessoa separa dinheiro? Como decide quanto guardar?</td><td>Acompanhamento manual e orientação educativa, sem prometer transferência bancária.</td></tr>
+      <tr><td>Acessar conteúdo financeiro compreensível</td><td>Quais assuntos, formatos e palavras são mais úteis?</td><td>Lições curtas, exemplos pertinentes e conteúdo acessível.</td></tr>
+      <tr><td>Usar a ferramenta com segurança e confiança</td><td>Que receios existem ao inserir dados financeiros?</td><td>Coletar o mínimo, explicar limitações e não expor dados pessoais.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warning"><strong>Limite da amostra:</strong> três entrevistas e aproximadamente 10 respostas ajudam em uma exploração inicial do projeto, mas não representam estatisticamente a população. Descreva os resultados como percepções dos participantes, sem generalizar.</div>
+  <p class="footer">Fonte de contexto: docs/BASE_DO_PROJETO.md, projeto Meu Saldo Inteligente.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">02 · Entrevistas</div>
+  <h2>Roteiro semiestruturado</h2>
+  <p><strong>Participantes planejados:</strong> Anthony, Raphael Pinto e uma terceira pessoa (definir e registrar o perfil sem expor dados desnecessários). Procure incluir experiências ou atividades diferentes, se possível. Faça conversas individuais, com duração sugerida de 15 a 25 minutos.</p>
+  <h3>Abertura e autorização</h3>
+  <div class="callout">“Estou fazendo um trabalho acadêmico para entender como as pessoas organizam ganhos e despesas e avaliar uma ferramenta educativa. Participar é voluntário; você pode pular qualquer pergunta ou parar quando quiser. Não preciso saber seu saldo nem ver comprovantes. Posso anotar suas respostas? Separadamente, posso gravar áudio ou fotografar? Só farei isso com sua autorização.”</div>
+  <p>Registre a autorização para cada formato separadamente. Se não houver consentimento para gravação, faça anotações. Siga também as regras do curso e da instituição para pesquisa com pessoas.</p>
+  <h3>Perguntas abertas</h3>
+  <ol class="questions">
+    <li>Conte um pouco sobre sua atividade e como costuma receber pelo trabalho.</li>
+    <li>Como você acompanha o que ganhou e gastou em um dia ou semana? Pode descrever a última vez que fez isso?</li>
+    <li>O que funciona bem no método que usa hoje? O que dá mais trabalho?</li>
+    <li>Como lida com despesas de trabalho, como transporte, material, manutenção ou taxas?</li>
+    <li>Você costuma separar dinheiro para imprevistos? Como decide quanto e onde acompanha isso?</li>
+    <li>Em que momento do dia seria mais fácil registrar informações pelo celular? O que poderia impedir?</li>
+    <li>Que informação gostaria de ver primeiro ao abrir uma ferramenta de organização financeira?</li>
+    <li>Que assuntos de educação financeira seriam úteis? Como prefere aprender: texto curto, exemplo, vídeo ou outra forma?</li>
+    <li>O que faria você confiar ou desconfiar de um aplicativo que registra informações financeiras?</li>
+    <li>Há algo importante sobre sua rotina financeira que eu não perguntei?</li>
+  </ol>
+  <p><strong>Encerramento:</strong> agradeça, pergunte se pode voltar para esclarecer algum ponto e confirme novamente se há autorização para usar citações ou imagens identificáveis. Prefira paráfrases anônimas no relatório.</p>
+  <table><tbody><tr><th>Ficha breve por conversa</th><td>Data: <span class="field"></span> Código (ex.: E1): <span class="field"></span><br>Atividade em termos gerais: <span class="field"></span><br>Anotações autorizadas: ☐ sim ☐ não &nbsp; Áudio: ☐ sim ☐ não &nbsp; Foto: ☐ sim ☐ não</td></tr></tbody></table>
+  <p class="footer">Não peça nomes de clientes, valores exatos, senhas, extratos ou comprovantes financeiros.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">03 · Questionário on-line</div>
+  <h2>Google Forms: plano para cerca de 10 respostas</h2>
+  <p><strong>Introdução sugerida:</strong> “Este questionário faz parte de um projeto acadêmico sobre organização financeira e uma ferramenta educativa. A participação é voluntária; leva cerca de 3 minutos. Não informe valores exatos, senhas ou dados que identifiquem você. As respostas serão analisadas de forma agrupada para orientar o projeto.” Acrescente contato do responsável e a informação de privacidade exigida pela instituição.</p>
+  <h3>Perguntas sugeridas</h3>
+  <ol class="questions">
+    <li>Qual opção melhor descreve sua atividade atual? (autônomo; entrega/transporte por aplicativo; comércio/serviços; trabalho com renda fixa; estudante; outra; prefiro não informar.)</li>
+    <li>Com que frequência sua renda varia? (nunca/raramente/às vezes/frequentemente/prefiro não informar.)</li>
+    <li>Como costuma acompanhar ganhos e despesas? (papel; notas no celular; planilha; aplicativo; memória; não acompanho; outro.)</li>
+    <li>Com que frequência registra esses valores? (no mesmo dia; semanalmente; mensalmente; quando possível; nunca.)</li>
+    <li>Qual é a maior dificuldade para organizar o dinheiro? (escolha até duas: lembrar lançamentos; separar despesas pessoais e de trabalho; renda variável; entender o resultado; falta de tempo; outra; nenhuma.)</li>
+    <li>Você costuma reservar algum dinheiro para imprevistos? (sim regularmente; às vezes; ainda não; prefiro não responder.)</li>
+    <li>Quais recursos seriam mais úteis em uma ferramenta? (marque até três: registrar ganhos; registrar gastos; ver totais por período; acompanhar uma reserva; receber dicas curtas; exemplos da minha atividade; outro.)</li>
+    <li>Qual formato de orientação financeira prefere? (texto curto; passo a passo; vídeo; exemplo prático; áudio; outro.)</li>
+    <li>Quais fatores dificultariam usar uma ferramenta no celular? (internet; tempo; acessibilidade/leitura; confiança e privacidade; uso do aparelho; nenhum; outro.)</li>
+    <li>Em uma frase, o que essa ferramenta deveria fazer primeiro? (resposta aberta, opcional.)</li>
+  </ol>
+  <h3>Configuração e leitura</h3>
+  <ul>
+    <li>Não coletar e-mail, nome ou login automaticamente. Não tornar perguntas financeiras sensíveis obrigatórias.</li>
+    <li>Testar o formulário no celular, revisar ortografia e compartilhar o link apenas com o público previsto.</li>
+    <li>Registrar período de coleta, canal de divulgação, número de convidados quando conhecido e total de respostas válidas.</li>
+    <li>Apresentar contagens junto ao total (por exemplo, “6 de 10 respostas”), resumir respostas abertas sem identificar ninguém e registrar respostas em branco.</li>
+  </ul>
+  <div class="callout warning"><strong>Interpretação:</strong> com 10 respostas, use frequências e comentários como sinais para orientar o protótipo; não declare que a porcentagem representa todos os trabalhadores da comunidade.</div>
+  <p class="footer">Antes de enviar o formulário, peça à tutoria que confira consentimento, privacidade e adequação das perguntas.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">04 · Registro fotográfico</div>
+  <h2>Planejar, fotografar e legendar</h2>
+  <p><strong>Objetivo:</strong> documentar, com autorização, aspectos do contexto de trabalho e da interação com a solução que ajudem a compreender a rotina. Cada imagem deve responder a uma pergunta do projeto; não fotografar apenas para “ter fotos”.</p>
+  <h3>Sequência prática</h3>
+  <ol>
+    <li><strong>Defina o foco:</strong> uma situação, necessidade ou etapa de uso que a imagem ajudará a contextualizar.</li>
+    <li><strong>Peça autorização antes:</strong> explique onde a imagem será usada (atividade acadêmica, apresentação ou publicação) e permita recusa sem consequência. Obtenha autorização específica para rosto, voz e divulgação.</li>
+    <li><strong>Prepare a cena com segurança:</strong> use ambiente autorizado e dados fictícios na demonstração. Não interrompa atividade de trabalho nem fotografe em situação de risco.</li>
+    <li><strong>Registre o contexto:</strong> varie planos do ambiente, instrumentos de trabalho e interação voluntária com o protótipo, evitando enquadrar informações identificáveis.</li>
+    <li><strong>Faça legenda logo depois:</strong> anote data, local em termos gerais, objetivo, o que se observa e como isso se relaciona ao problema. Não inclua nomes se não forem necessários.</li>
+    <li><strong>Armazene com cuidado:</strong> limite o acesso às imagens, não as coloque em repositório público ou redes sociais sem autorização específica e apague as que não forem necessárias.</li>
+  </ol>
+  <h3>Ideias de imagens (somente com permissão)</h3>
+  <ul>
+    <li>Plano geral de um espaço de trabalho, sem pessoas identificáveis quando não houver autorização.</li>
+    <li>Ferramentas ou materiais que contextualizem a atividade, sem placas, documentos ou dados privados.</li>
+    <li>Demonstração voluntária do protótipo com conta e valores fictícios, fotografando a tela sem notificações pessoais.</li>
+    <li>Detalhe de uma etapa da rotina que ajude a explicar quando seria conveniente fazer um registro.</li>
+  </ul>
+  <div class="callout warning"><strong>Evite:</strong> rostos sem consentimento, crianças, placas de veículos, endereço, telas com nomes ou saldos reais, comprovantes, conversas, documentos, localização precisa ou qualquer situação que exponha ou coloque alguém em risco. Não recrie uma situação e apresente-a como observação espontânea.</div>
+  <h3>Ficha para cada fotografia</h3>
+  <p>Código da imagem: <span class="field"></span> Data: <span class="field"></span> Local geral: <span class="field"></span><br>
+  O que a imagem documenta? <span class="field"></span><br>
+  Relação com uma pergunta/necessidade: <span class="field"></span><br>
+  Autorização para captura: ☐ sim ☐ não &nbsp; Divulgação: ☐ sim ☐ não &nbsp; Identificação removida: ☐ sim ☐ não</p>
+  <p class="small">Se não houver autorização para fotografar pessoas, considere imagens de objetos ou espaços sem elementos identificáveis, sempre respeitando as regras do local e da instituição.</p>
+  <p class="footer">O registro fotográfico complementa entrevistas e questionário; imagens não substituem o relato nem comprovam, sozinhas, uma necessidade.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">05 · Captura enviada</div>
+  <h2>Referência da etapa de documentário fotográfico</h2>
+  <p>A captura abaixo foi enviada pelo responsável pelo projeto. Ela mostra a página da atividade acadêmica com o objetivo proposto para o registro fotográfico e uma explicação de como as imagens podem complementar entrevistas e questionário.</p>
+  <img class="photo" src="referencia_documentario_fotografico.png" alt="Captura da etapa Documentário fotográfico na plataforma DreamShaper">
+  <p class="caption">Figura 1 — Captura de tela de referência do planejamento na plataforma. Anexada conforme enviada; não é uma fotografia de campo nem comprova que a coleta fotográfica já ocorreu.</p>
+  <div class="callout">
+    <strong>Como usar esta referência:</strong> manter o objetivo de contextualizar rotinas e uso da ferramenta, mas fotografar somente após autorização. Descrever no relatório o que foi realmente registrado, quando e em que contexto; não afirmar que as imagens representam o uso real do aplicativo se forem apenas uma demonstração.
+  </div>
+  <p>Antes de compartilhar o PDF fora do grupo acadêmico, confira se a captura contém informações de conta, curso ou participantes que devam ser ocultadas. A imagem foi incluída para orientar a atividade, não para substituir evidências produzidas em campo.</p>
+  <p class="footer">Anexo visual fornecido nesta conversa em 18/11/2026.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">06 · Da coleta à decisão</div>
+  <h2>Analisar, priorizar e orientar o projeto</h2>
+  <h3>Após entrevistas, formulário e fotografias</h3>
+  <ol>
+    <li>Organize anotações por tema: rotina de registro, renda variável, despesas de trabalho, reserva, celular/conectividade, confiança e aprendizagem.</li>
+    <li>Compare fontes: o que apareceu em entrevista, no questionário e no contexto documentado? Registre também divergências e respostas que contrariem a hipótese inicial.</li>
+    <li>Separe observação de interpretação. Exemplo: “3 participantes disseram que esquecem de registrar” é evidência; “todas as pessoas precisam de lembretes” é uma hipótese de solução a testar.</li>
+    <li>Transforme achados em necessidades sem expor participantes. Priorize pelo impacto para as pessoas, frequência observada, esforço e prazo acadêmico.</li>
+    <li>Teste tarefas simples no protótipo: encontrar o resultado do dia, registrar um gasto fictício, entender a reserva manual e localizar uma lição. Anote onde houve dúvida e o que a pessoa sugeriu.</li>
+  </ol>
+  <h3>Registro de achado e requisito</h3>
+  <table>
+    <thead><tr><th>Achado (com contagem/contexto)</th><th>Necessidade interpretada</th><th>Requisito ou ajuste</th><th>Como verificar</th></tr></thead>
+    <tbody>
+      <tr><td>Preencher depois da coleta; não inventar dados.</td><td>Qual necessidade é apoiada por essa evidência?</td><td>Qual comportamento simples o sistema deve oferecer?</td><td>Que tarefa ou pergunta mostrará se melhorou?</td></tr>
+      <tr><td>&nbsp;<br><br></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;<br><br></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>Checklist de execução</h3>
+  <ul class="checklist">
+    <li>Confirmar com a tutoria o público, local, consentimento e regras institucionais.</li>
+    <li>Convidar Anthony, Raphael Pinto e uma terceira pessoa; combinar horário e local seguros.</li>
+    <li>Revisar roteiro, testar Google Forms no celular e não coletar identificadores sem necessidade.</li>
+    <li>Realizar as entrevistas e distribuir o formulário; registrar números reais e datas.</li>
+    <li>Planejar e fazer fotografias somente com autorização; salvar legendas sem nomes.</li>
+    <li>Sintetizar resultados com limitações e transformar achados em mudanças priorizadas.</li>
+    <li>Atualizar o relatório e este guia com o que foi efetivamente realizado.</li>
+  </ul>
+  <div class="callout"><strong>Conclusão esperada desta etapa:</strong> um diagnóstico inicial documentado, requisitos priorizados e decisões do protótipo justificadas por evidências, sem prometer resultados financeiros ou generalizar a pequena amostra.</div>
+  <p class="footer">Documento de orientação; preencher datas, respostas e resultados somente após a coleta.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para Dinheiro: os segredos de quem tem</title>
+  <rect width="180" height="240" rx="8" fill="#214c43"/>
+  <path d="M0 155 180 72v168H0Z" fill="#d2a856"/>
+  <path d="M0 182 180 112v128H0Z" fill="#efe3bb"/>
+  <circle cx="132" cy="66" r="32" fill="#f6e8bd"/>
+  <path d="M22 133h25v48H22zm38-22h25v70H60zm38-25h25v95H98z" fill="#214c43"/>
+  <text x="14" y="31" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">DINHEIRO</text>
+  <text x="14" y="51" fill="#fff" font-family="Arial,sans-serif" font-size="9">OS SEGREDOS</text>
+  <text x="14" y="65" fill="#fff" font-family="Arial,sans-serif" font-size="9">DE QUEM TEM</text>
+  <text x="14" y="222" fill="#214c43" font-family="Arial,sans-serif" font-size="9" font-weight="700">GUSTAVO CERBASI</text>
+</svg>

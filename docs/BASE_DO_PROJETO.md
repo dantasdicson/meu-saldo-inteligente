@@ -2,6 +2,8 @@
 
 Este documento é a referência de contexto para planejar, implementar, testar e relatar o projeto. Deve ser atualizado quando o escopo, as decisões técnicas ou os resultados da atividade extensionista mudarem. As informações estão separadas entre contexto informado, estado verificável do software e atividades ainda planejadas, para não apresentar planos como resultados.
 
+O roteiro de entrevistas, questionário e registro fotográfico está em [`GUIA_NECESSIDADES_PROJETO.pdf`](GUIA_NECESSIDADES_PROJETO.pdf); a versão HTML editável e a captura de referência também estão nesta pasta.
+
 ## 1. Identificação
 
 - **Nome oficial do produto:** Meu Saldo Inteligente
@@ -71,7 +73,7 @@ O responsável pelo trabalho informou que algumas partes do percurso já foram r
 Na versão atual registrada neste projeto, já existem:
 
 - aplicação Django com páginas de cadastro, login, painel e trilhas financeiras mobile-first;
-- cadastro solicita nome completo, nome de usuário, senha e escolha explícita de perfil: motorista de aplicativo, trabalhador autônomo, trabalhador com renda de trabalho ou estudante/organização pessoal;
+- cadastro solicita nome completo, nome de usuário, senha e escolha de vínculo de trabalho; também oferece faixa de renda mensal pessoal opcional, sem solicitar valor exato;
 - dados de identidade e senha usam o modelo `User` da autenticação do Django; o modelo local `UserProfile`, ligado individualmente a `User`, armazena nome completo e perfil de uso;
 - nome e perfil de uso podem ser alterados pela pessoa usuária após o cadastro;
 - alteração do perfil de uso pelo próprio usuário após o cadastro;

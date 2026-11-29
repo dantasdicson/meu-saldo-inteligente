@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para O Investidor Inteligente</title>
+  <rect width="180" height="240" rx="8" fill="#253b68"/>
+  <path d="M90 77 147 111v67l-57 32-57-32v-67Z" fill="#e1b658"/>
+  <path d="m90 96 39 23v49l-39 22-39-22v-49Z" fill="#f4e9cf"/>
+  <path d="M90 111v79m-39-71 39 22 39-22m-78 49 39-22 39 22" fill="none" stroke="#253b68" stroke-width="5"/>
+  <text x="14" y="31" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700">O INVESTIDOR</text>
+  <text x="14" y="48" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700">INTELIGENTE</text>
+  <text x="14" y="224" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">BENJAMIN GRAHAM</text>
+</svg>

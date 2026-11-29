@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração sobre ações e dividendos</title>
+  <rect width="180" height="240" rx="8" fill="#184b45"/>
+  <path d="M23 179h134" stroke="#d8e6d2" stroke-width="4"/>
+  <path d="M38 165v-40h25v40m25 0V94h25v71m25 0V66h25v99" fill="#7bb68c"/>
+  <path d="m30 111 39-25 27 15 45-49 19 12" fill="none" stroke="#f0bd4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="141" cy="52" r="8" fill="#f0bd4b"/>
+  <text x="14" y="28" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="700">O INVESTIDOR EM</text>
+  <text x="14" y="43" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="700">AÇÕES DE</text>
+  <text x="14" y="58" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="700">DIVIDENDOS</text>
+  <text x="14" y="222" fill="#fff" font-family="Arial,sans-serif" font-size="8" font-weight="700">ILUSTRAÇÃO TEMÁTICA</text>
+</svg>

@@ -19,7 +19,18 @@ class UserProfile(models.Model):
         APP_DRIVER = 'app_driver', 'Motorista de aplicativo'
         SELF_EMPLOYED = 'self_employed', 'Trabalhador(a) autônomo(a)'
         EMPLOYEE = 'employee', 'Trabalhador(a) CLT (carteira assinada)'
+        UNEMPLOYED = 'unemployed', 'Desempregado(a)'
         PERSONAL = 'personal', 'Estudante ou organização pessoal'
+
+    class MonthlyIncomeRange(models.TextChoices):
+        NO_INCOME = 'no_income', 'Não tenho renda própria atualmente'
+        UP_TO_1500 = 'up_to_1500', 'Até R$ 1.500'
+        FROM_1501_TO_3000 = '1501_3000', 'De R$ 1.501 a R$ 3.000'
+        FROM_3001_TO_5000 = '3001_5000', 'De R$ 3.001 a R$ 5.000'
+        FROM_5001_TO_10000 = '5001_10000', 'De R$ 5.001 a R$ 10.000'
+        ABOVE_10000 = 'above_10000', 'Acima de R$ 10.000'
+        VARIABLE = 'variable', 'Minha renda varia bastante'
+        PREFER_NOT_TO_SAY = 'prefer_not_to_say', 'Prefiro não informar'
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -39,10 +50,24 @@ class UserProfile(models.Model):
         'apresentação inicial concluída',
         default=False,
     )
+    emergency_reserve_intro_completed = models.BooleanField(
+        'orientação sobre reserva de emergência concluída',
+        default=False,
+    )
     work_profile = models.CharField(
         'perfil de uso',
         max_length=20,
         choices=WorkProfile.choices,
+    )
+    monthly_income_range = models.CharField(
+        'faixa de renda mensal pessoal',
+        max_length=20,
+        choices=MonthlyIncomeRange.choices,
+        blank=True,
+        help_text=(
+            'Opcional. Informe apenas uma faixa aproximada; não pedimos '
+            'o valor exato.'
+        ),
     )
 
     class Meta:

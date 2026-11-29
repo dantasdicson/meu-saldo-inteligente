@@ -1,6 +1,6 @@
 # Meu Saldo Inteligente
 
-Aplicação web mobile-first de educação financeira para a comunidade, com trilhas de conhecimento e ferramentas de organização financeira. No cadastro, cada pessoa escolhe um perfil de uso; o painel de caixa e a caixinha adaptam os exemplos, inclusive para motoristas de aplicativo.
+Aplicação web mobile-first de educação financeira para a comunidade, com trilhas de conhecimento e ferramentas de organização financeira. No cadastro, cada pessoa informa seu vínculo de trabalho e pode, opcionalmente, selecionar uma faixa aproximada de renda mensal pessoal; o painel de caixa e a reserva de emergência adaptam os exemplos, inclusive para motoristas de aplicativo. Ao abrir a reserva pela primeira vez, uma orientação explica sua finalidade, como calcular uma meta de referência com base nas despesas essenciais (seis meses é uma referência comum, não uma regra fixa) e por que a liquidez importa. Os valores da reserva são apenas registrados no aplicativo; não há movimentação bancária.
 
 O contexto extensionista, o escopo e as etapas do trabalho estão documentados em [`docs/BASE_DO_PROJETO.md`](docs/BASE_DO_PROJETO.md).
 Os modelos, relacionamentos e serviços da aplicação estão em [`docs/DIAGRAMA_CLASSES_E_SERVICOS.md`](docs/DIAGRAMA_CLASSES_E_SERVICOS.md).

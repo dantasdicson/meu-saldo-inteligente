@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para Me Poupe!</title>
+  <rect width="180" height="240" rx="8" fill="#f3bd38"/>
+  <circle cx="90" cy="137" r="75" fill="#fff2c9"/>
+  <path d="M33 147c19-33 42-49 57-49s38 16 57 49v37H33Z" fill="#17734f"/>
+  <path d="m66 111 24-19 24 19-24 18Z" fill="#55a76d"/>
+  <path d="M90 73c10 12 13 22 0 36-13-14-10-24 0-36Z" fill="#e57042"/>
+  <text x="16" y="36" fill="#173c36" font-family="Arial,sans-serif" font-size="19" font-weight="900">ME</text>
+  <text x="16" y="57" fill="#173c36" font-family="Arial,sans-serif" font-size="19" font-weight="900">POUPE!</text>
+  <text x="16" y="220" fill="#173c36" font-family="Arial,sans-serif" font-size="9" font-weight="700">NATHALIA ARCURI</text>
+</svg>

@@ -12,6 +12,11 @@ urlpatterns = [
         views.complete_onboarding,
         name='complete_onboarding',
     ),
+    path(
+        'reserva-emergencia/orientacao/concluir/',
+        views.complete_reserve_intro,
+        name='complete_reserve_intro',
+    ),
     path('glossario/', views.market_glossary, name='market_glossary'),
     path(
         'calculadora-renda/',

@@ -7,7 +7,7 @@ from .services import AccountService
 
 
 PROFILE_CHOICES = [
-    ('', 'Selecione seu perfil de uso'),
+    ('', 'Selecione seu vínculo de trabalho'),
     *UserProfile.WorkProfile.choices,
 ]
 
@@ -48,8 +48,21 @@ class SignUpForm(UserCreationForm):
         ),
     )
     work_profile = forms.ChoiceField(
-        label='Como você pretende usar a gestão financeira?',
+        label='Qual é o seu principal vínculo de trabalho atualmente?',
         choices=PROFILE_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-control'}),
+    )
+    monthly_income_range = forms.ChoiceField(
+        label='Qual faixa de renda mensal pessoal melhor representa sua realidade?',
+        required=False,
+        choices=[
+            ('', 'Selecione uma faixa (opcional)'),
+            *UserProfile.MonthlyIncomeRange.choices,
+        ],
+        help_text=(
+            'Opcional. Informe apenas uma faixa aproximada; não pedimos '
+            'o valor exato.'
+        ),
         widget=forms.Select(attrs={'class': 'form-control'}),
     )
     phone = forms.CharField(
@@ -105,6 +118,7 @@ class SignUpForm(UserCreationForm):
                 user=user,
                 full_name=self.cleaned_data['full_name'],
                 work_profile=self.cleaned_data['work_profile'],
+                monthly_income_range=self.cleaned_data['monthly_income_range'],
                 phone=self.cleaned_data['phone'],
                 gender=self.cleaned_data['gender'],
                 birth_date=self.cleaned_data['birth_date'],
@@ -129,13 +143,17 @@ class UserProfileForm(forms.ModelForm):
             'gender',
             'birth_date',
             'work_profile',
+            'monthly_income_range',
         ]
         labels = {
             'full_name': 'Nome completo',
             'phone': 'Telefone',
             'gender': 'Gênero',
             'birth_date': 'Data de nascimento',
-            'work_profile': 'Como você pretende usar a gestão financeira?',
+            'work_profile': 'Qual é o seu principal vínculo de trabalho atualmente?',
+            'monthly_income_range': (
+                'Qual faixa de renda mensal pessoal melhor representa sua realidade?'
+            ),
         }
         widgets = {
             'full_name': forms.TextInput(
@@ -212,7 +230,7 @@ class MovementForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['kind'].choices = [
-            ('', 'Selecione o tipo de lançamento'),
+            ('', 'Selecione'),
             *Movement.Kind.choices,
         ]
 

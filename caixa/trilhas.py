@@ -1,3 +1,122 @@
+BOOK_RECOMMENDATIONS = [
+    {
+        'title': 'A Psicologia Financeira',
+        'author': 'Morgan Housel',
+        'description': (
+            'Reflexões sobre como hábitos, emoções e experiências '
+            'influenciam as decisões com dinheiro.'
+        ),
+        'image': 'images/books/psychology.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=A+Psicologia+Financeira+ebook'
+        ),
+    },
+    {
+        'title': 'Me Poupe!',
+        'author': 'Nathalia Arcuri',
+        'description': (
+            'Uma introdução prática à organização financeira e aos primeiros '
+            'passos para cuidar do dinheiro.'
+        ),
+        'image': 'images/books/me-poupe.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=Me+Poupe+Nathalia+Arcuri+ebook'
+        ),
+    },
+    {
+        'title': 'Dinheiro: os segredos de quem tem',
+        'author': 'Gustavo Cerbasi',
+        'description': (
+            'Conceitos de planejamento financeiro pessoal e construção de '
+            'objetivos ao longo do tempo.'
+        ),
+        'image': 'images/books/dinheiro-cerbasi.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=Dinheiro+os+segredos+de+quem+tem+ebook'
+        ),
+    },
+    {
+        'title': 'Os Segredos da Mente Milionária',
+        'author': 'T. Harv Eker',
+        'description': (
+            'Apresenta ideias sobre crenças e hábitos relacionados ao '
+            'dinheiro; leia de forma crítica, pois experiências e resultados '
+            'variam e o livro não garante riqueza.'
+        ),
+        'image': 'images/books/mente-milionaria-cover.png',
+        'is_official_cover': True,
+        'search_url': (
+            'https://www.amazon.com.br/s?k=Os+Segredos+da+Mente+Milionaria+ebook'
+        ),
+    },
+    {
+        'title': 'Pai Rico, Pai Pobre',
+        'author': 'Robert T. Kiyosaki',
+        'description': (
+            'Apresenta conceitos e opiniões sobre educação financeira e '
+            'construção de patrimônio; avalie criticamente os exemplos e '
+            'compare-os com fontes independentes.'
+        ),
+        'image': 'images/books/pai-rico-pai-pobre.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=Pai+Rico+Pai+Pobre+ebook'
+        ),
+    },
+    {
+        'title': 'Do Mil ao Milhão: Sem Cortar o Cafezinho!',
+        'author': 'Thiago Nigro (Primo Rico)',
+        'description': (
+            'Aborda organização, poupança e investimentos a partir da '
+            'proposta do autor; não representa promessa de retorno.'
+        ),
+        'image': 'images/books/do-mil-ao-milhao.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=Do+Mil+ao+Milhao+Thiago+Nigro+ebook'
+        ),
+    },
+    {
+        'title': 'O Investidor Inteligente',
+        'author': 'Benjamin Graham',
+        'description': (
+            'Clássico sobre princípios de análise e comportamento do '
+            'investidor. Considere que regras, produtos e mercados mudam '
+            'com o tempo.'
+        ),
+        'image': 'images/books/investidor-inteligente.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=O+Investidor+Inteligente+Benjamin+Graham+ebook'
+        ),
+    },
+    {
+        'title': 'O Investidor em Ações de Dividendos',
+        'author': '',
+        'description': (
+            'Leitura sobre estratégias voltadas a ações que distribuem '
+            'dividendos. Distribuições e resultados futuros não são '
+            'garantidos; confira autoria e edição na busca.'
+        ),
+        'image': 'images/books/acoes-dividendos.svg',
+        'search_url': (
+            'https://www.amazon.com.br/s?k=O+Investidor+em+Acoes+de+Dividendos+ebook'
+        ),
+    },
+    {
+        'title': 'O Rei dos Dividendos',
+        'author': 'Luiz Barsi Filho',
+        'description': (
+            'A trajetória de Luiz Barsi e suas ideias sobre investimento em '
+            'ações. É um relato e uma perspectiva pessoal, não uma promessa '
+            'de resultados nem uma recomendação para repetir sua estratégia.'
+        ),
+        'image': 'images/books/rei-dos-dividendos-cover.png',
+        'is_official_cover': True,
+        'search_url': (
+            'https://www.amazon.com.br/s?k=O+Rei+dos+Dividendos+Luiz+Barsi+ebook'
+        ),
+    },
+]
+
+
 TRILHAS = [
     {
         'slug': 'inflacao',

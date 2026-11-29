@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/variables.css' %}">
     <link rel="stylesheet" href="{% static 'css/global.css' %}?v=20261116-shared-navigation">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261117-trail-illustrations">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261129-reading-list">
 </head>
 <body>
     {% include "caixa/partials/site_header.html" %}
@@ -131,6 +131,39 @@
                     </button>
                 </form>
             </nav>
+        {% endif %}
+
+        {% if completed %}
+            <section class="journey-card reading-list" aria-labelledby="reading-list-title">
+                <p class="eyebrow">LEITURAS PARA IR ALÉM</p>
+                <h2 id="reading-list-title">Sugestões de livros</h2>
+                <p>Leituras opcionais para aprofundar temas de comportamento, planejamento e organização financeira.</p>
+                <div class="reading-list-items">
+                    {% for book in book_recommendations %}
+                        <article class="reading-book">
+                            <img
+                                class="reading-book-cover"
+                                src="{% static book.image %}"
+                                {% if book.is_official_cover %}
+                                    alt="Capa de {{ book.title }}"
+                                {% else %}
+                                    alt="Ilustração temática de {{ book.title }}, não é a capa oficial"
+                                {% endif %}
+                                width="180"
+                                height="240"
+                                loading="lazy"
+                            >
+                            <div class="reading-book-details">
+                                <h3>{{ book.title }}</h3>
+                                {% if book.author %}<p class="reading-author">{{ book.author }}</p>{% endif %}
+                                <p>{{ book.description }}</p>
+                                <a class="source-link" href="{{ book.search_url }}" target="_blank" rel="noopener noreferrer">Buscar e-book na Amazon Brasil ↗</a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+                <p class="reading-note">As miniaturas são ilustrações temáticas, exceto quando identificadas como capa. Os livros são sugestões opcionais, não recomendações de investimento. Os links levam a resultados de busca; confira formato, autoria, preço e disponibilidade antes de comprar. Não é necessário comprar os livros — consulte bibliotecas e outras opções de acesso.</p>
+            </section>
         {% endif %}
 
         <footer class="trails-footer">

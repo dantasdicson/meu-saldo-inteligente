@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" role="img" aria-labelledby="title">
+  <title id="title">Ilustração para Pai Rico, Pai Pobre</title>
+  <rect width="180" height="240" rx="8" fill="#193853"/>
+  <path d="M0 87h90v153H0Z" fill="#d8ae5b"/>
+  <path d="M90 87h90v153H90Z" fill="#4a8f8b"/>
+  <circle cx="45" cy="136" r="27" fill="#f5e6bf"/>
+  <circle cx="135" cy="136" r="27" fill="#f5e6bf"/>
+  <path d="M24 173h42v35H24zm69 0h42v35H93z" fill="#193853"/>
+  <text x="13" y="29" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">PAI RICO,</text>
+  <text x="13" y="47" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">PAI POBRE</text>
+  <text x="13" y="225" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="700">ROBERT T. KIYOSAKI</text>
+</svg>

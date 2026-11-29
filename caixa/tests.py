@@ -98,6 +98,9 @@ class AccountTests(TestCase):
                 'full_name': 'Ana Motorista',
                 'email': 'ana@example.com',
                 'work_profile': UserProfile.WorkProfile.APP_DRIVER,
+                'monthly_income_range': (
+                    UserProfile.MonthlyIncomeRange.FROM_3001_TO_5000
+                ),
                 'phone': '(11) 99999-1234',
                 'gender': UserProfile.Gender.WOMAN,
                 'birth_date': '1995-04-12',
@@ -112,6 +115,10 @@ class AccountTests(TestCase):
         self.assertEqual(user.financial_profile.full_name, 'Ana Motorista')
         self.assertEqual(user.email, 'ana@example.com')
         self.assertEqual(user.financial_profile.phone, '(11) 99999-1234')
+        self.assertEqual(
+            user.financial_profile.monthly_income_range,
+            UserProfile.MonthlyIncomeRange.FROM_3001_TO_5000,
+        )
         self.assertEqual(user.financial_profile.gender, UserProfile.Gender.WOMAN)
         self.assertEqual(
             user.financial_profile.birth_date.isoformat(),
@@ -122,7 +129,32 @@ class AccountTests(TestCase):
             UserProfile.WorkProfile.APP_DRIVER,
         )
         self.assertFalse(user.financial_profile.onboarding_completed)
+        self.assertFalse(user.financial_profile.emergency_reserve_intro_completed)
         self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
+
+    def test_registration_accepts_unemployed_work_profile(self):
+        response = self.client.post(
+            reverse('caixa:register'),
+            {
+                'username': 'desempregado',
+                'full_name': 'Pessoa Desempregada',
+                'email': 'pessoa@example.com',
+                'work_profile': UserProfile.WorkProfile.UNEMPLOYED,
+                'password1': 'RotaSegura2026!',
+                'password2': 'RotaSegura2026!',
+            },
+        )
+
+        self.assertRedirects(response, reverse('caixa:dashboard'))
+        user = User.objects.get(username='desempregado')
+        self.assertEqual(
+            user.financial_profile.work_profile,
+            UserProfile.WorkProfile.UNEMPLOYED,
+        )
+        self.assertContains(
+            self.client.get(reverse('caixa:dashboard')),
+            'renda eventual, contas, alimentação',
+        )
 
     def test_registration_requires_an_explicit_profile_choice(self):
         response = self.client.post(
@@ -138,7 +170,11 @@ class AccountTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(User.objects.filter(username='sem_perfil').exists())
-        self.assertContains(response, 'Selecione seu perfil de uso')
+        self.assertContains(
+            response,
+            'Qual é o seu principal vínculo de trabalho atualmente?',
+        )
+        self.assertContains(response, 'Selecione seu vínculo de trabalho')
 
     def test_registration_requires_full_name(self):
         response = self.client.post(
@@ -177,8 +213,13 @@ class AccountTests(TestCase):
 
         dashboard = self.client.get(reverse('caixa:dashboard'))
         self.assertContains(dashboard, 'Organize sua vida financeira')
-        self.assertContains(dashboard, 'Comece pelo seu painel')
+        self.assertContains(
+            dashboard,
+            'Registre entradas e saídas do dia para ver a diferença entre elas',
+        )
+        self.assertContains(dashboard, 'Acompanhe sua reserva à parte')
         self.assertContains(dashboard, 'Aprenda no seu ritmo')
+        self.assertContains(dashboard, 'sugestões de livros')
 
         response = self.client.post(
             reverse('caixa:complete_onboarding'),
@@ -220,6 +261,53 @@ class AccountTests(TestCase):
             'Organize sua vida financeira',
         )
 
+    def test_reserve_intro_explains_emergency_fund_and_can_be_completed(self):
+        user = User.objects.create_user(
+            username='reserva_intro',
+            password='SenhaSegura2026!',
+        )
+        profile = UserProfile.objects.create(
+            user=user,
+            work_profile=UserProfile.WorkProfile.PERSONAL,
+        )
+        self.client.force_login(user)
+
+        dashboard = self.client.get(reverse('caixa:dashboard'))
+        self.assertContains(dashboard, 'Reserva de emergência')
+        self.assertContains(dashboard, 'Conheça sua reserva de emergência')
+        self.assertContains(dashboard, 'id="reserve-intro-dialog"')
+        self.assertContains(dashboard, 'Para que serve?')
+        self.assertContains(dashboard, 'Comece pelas despesas essenciais')
+        self.assertContains(dashboard, 'R$ 2.000 × 6 = R$ 12.000')
+        self.assertContains(dashboard, 'seis meses das despesas essenciais')
+        self.assertContains(dashboard, 'Etapa 4 de 4')
+        self.assertContains(dashboard, 'Portal do Investidor (CVM)')
+        self.assertContains(dashboard, 'Priorize acesso e cuidado')
+        self.assertContains(dashboard, 'mas não movimenta dinheiro de verdade')
+
+        response = self.client.post(
+            reverse('caixa:complete_reserve_intro'),
+        )
+
+        self.assertRedirects(
+            response,
+            f'{reverse("caixa:dashboard")}#caixinha',
+        )
+        profile.refresh_from_db()
+        self.assertTrue(profile.emergency_reserve_intro_completed)
+        dashboard = self.client.get(reverse('caixa:dashboard'))
+        self.assertContains(dashboard, 'Rever como funciona')
+
+    def test_reserve_intro_completion_requires_login(self):
+        response = self.client.post(
+            reverse('caixa:complete_reserve_intro'),
+        )
+
+        self.assertRedirects(
+            response,
+            f'{reverse("login")}?next={reverse("caixa:complete_reserve_intro")}',
+        )
+
     def test_user_can_update_their_profile(self):
         user = User.objects.create_user(
             username='pessoa',
@@ -240,6 +328,9 @@ class AccountTests(TestCase):
                 'gender': UserProfile.Gender.PREFER_NOT_TO_SAY,
                 'birth_date': '2000-01-02',
                 'work_profile': UserProfile.WorkProfile.PERSONAL,
+                'monthly_income_range': (
+                    UserProfile.MonthlyIncomeRange.FROM_5001_TO_10000
+                ),
             },
         )
 
@@ -249,6 +340,10 @@ class AccountTests(TestCase):
         self.assertEqual(
             user.financial_profile.work_profile,
             UserProfile.WorkProfile.PERSONAL,
+        )
+        self.assertEqual(
+            user.financial_profile.monthly_income_range,
+            UserProfile.MonthlyIncomeRange.FROM_5001_TO_10000,
         )
         self.assertEqual(user.financial_profile.full_name, 'Pessoa Participante')
         self.assertEqual(user.email, 'participante@example.com')
@@ -305,6 +400,7 @@ class LearningTrailTests(TestCase):
 
         first_lesson = self.client.get(reverse('caixa:trilhas'))
         self.assertContains(first_lesson, 'Inflação no dia a dia')
+        self.assertNotContains(first_lesson, 'Sugestões de livros')
         self.assertContains(first_lesson, 'O que o IPCA mede?')
         self.assertContains(first_lesson, 'A Selic não mede a inflação.')
         self.assertContains(first_lesson, 'IBGE: inflação e IPCA')
@@ -339,6 +435,60 @@ class LearningTrailTests(TestCase):
         self.client.post(reverse('caixa:trilhas'), {'action': 'next'})
         completion = self.client.get(reverse('caixa:trilhas'))
         self.assertContains(completion, 'FIM DAS LIÇÕES')
+        self.assertContains(completion, 'Sugestões de livros')
+        self.assertContains(completion, 'A Psicologia Financeira')
+        self.assertContains(completion, 'Morgan Housel')
+        self.assertContains(completion, 'Os Segredos da Mente Milionária')
+        self.assertContains(completion, 'T. Harv Eker')
+        self.assertContains(completion, 'não garante riqueza')
+        self.assertContains(completion, 'Não é necessário comprar os livros')
+        self.assertContains(completion, 'Pai Rico, Pai Pobre')
+        self.assertContains(completion, 'Robert T. Kiyosaki')
+        self.assertContains(completion, 'Do Mil ao Milhão: Sem Cortar o Cafezinho!')
+        self.assertContains(completion, 'Thiago Nigro (Primo Rico)')
+        self.assertContains(completion, 'O Investidor Inteligente')
+        self.assertContains(completion, 'Benjamin Graham')
+        self.assertContains(completion, 'O Investidor em Ações de Dividendos')
+        self.assertContains(completion, 'Ilustração temática')
+        self.assertContains(completion, 'O Rei dos Dividendos')
+        self.assertContains(completion, 'Luiz Barsi Filho')
+        self.assertContains(
+            completion,
+            'src="/static/images/books/rei-dos-dividendos-cover.png"',
+        )
+        self.assertContains(completion, 'alt="Capa de O Rei dos Dividendos"')
+        self.assertContains(
+            completion,
+            'src="/static/images/books/mente-milionaria-cover.png"',
+        )
+        self.assertContains(
+            completion,
+            'alt="Capa de Os Segredos da Mente Milionária"',
+        )
+        self.assertContains(
+            completion,
+            'relato e uma perspectiva pessoal',
+        )
+        self.assertContains(
+            completion,
+            'https://www.amazon.com.br/s?k=Os+Segredos+da+Mente+Milionaria+ebook',
+        )
+        self.assertContains(
+            completion,
+            'https://www.amazon.com.br/s?k=Pai+Rico+Pai+Pobre+ebook',
+        )
+        self.assertContains(
+            completion,
+            'https://www.amazon.com.br/s?k=Do+Mil+ao+Milhao+Thiago+Nigro+ebook',
+        )
+        self.assertContains(
+            completion,
+            'https://www.amazon.com.br/s?k=O+Investidor+Inteligente+Benjamin+Graham+ebook',
+        )
+        self.assertContains(
+            completion,
+            'https://www.amazon.com.br/s?k=O+Rei+dos+Dividendos+Luiz+Barsi+ebook',
+        )
 
 
 class MarketGlossaryTests(TestCase):
@@ -889,8 +1039,16 @@ class DashboardTests(TestCase):
             f'aria-label="Abrir Meu painel de {self.user.username}"',
         )
         self.assertContains(response, 'Simular aposentadoria')
-        self.assertContains(response, 'Como estão suas finanças?')
-        self.assertContains(response, 'Selecione o tipo de lançamento')
+        self.assertContains(response, 'Vamos organizar')
+        self.assertContains(response, 'Resultado de hoje')
+        self.assertContains(response, 'Entradas registradas menos saídas registradas hoje.')
+        self.assertNotContains(response, 'Não é o saldo da sua conta bancária.')
+        self.assertContains(response, 'Registrar entrada ou saída')
+        self.assertContains(response, 'Registre cada valor recebido ou gasto uma vez.')
+        self.assertContains(response, 'A caixinha só registra o valor; não transfere dinheiro.')
+        self.assertContains(response, 'id="id_reserve_amount"')
+        self.assertContains(response, 'Quanto você quer guardar? (R$)')
+        self.assertContains(response, 'Selecione</option>')
         self.assertNotContains(response, 'Select an option')
         self.assertNotContains(response, '500,00')
         self.assertNotContains(response, '900,00')
@@ -979,5 +1137,5 @@ class DashboardTests(TestCase):
 
         response = self.client.get(reverse('caixa:dashboard'))
 
-        self.assertContains(response, 'Caixinha de objetivos')
+        self.assertContains(response, 'Reserva de emergência')
         self.assertNotContains(response, 'Caixinha de manutenção')
