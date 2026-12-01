@@ -3,6 +3,7 @@
 Este documento é a referência de contexto para planejar, implementar, testar e relatar o projeto. Deve ser atualizado quando o escopo, as decisões técnicas ou os resultados da atividade extensionista mudarem. As informações estão separadas entre contexto informado, estado verificável do software e atividades ainda planejadas, para não apresentar planos como resultados.
 
 O roteiro de entrevistas, questionário e registro fotográfico está em [`GUIA_NECESSIDADES_PROJETO.pdf`](GUIA_NECESSIDADES_PROJETO.pdf); a versão HTML editável e a captura de referência também estão nesta pasta.
+O checklist para preparar, executar e documentar o teste com a comunidade está em [`CHECKLIST_EXECUCAO_COMUNIDADE.pdf`](CHECKLIST_EXECUCAO_COMUNIDADE.pdf), com versão editável em HTML.
 
 ## 1. Identificação
 

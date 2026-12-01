@@ -37,9 +37,9 @@
                 </span>
                 <p class="eyebrow">CONTEÚDO GRATUITO</p>
                 <h2>Vamos começar?</h2>
-                <p>São 11 lições curtas. Leia no seu tempo e avance quando quiser.</p>
+                <p>São {{ total_steps }} lições curtas. Leia no seu tempo e avance quando quiser.</p>
                 <div class="journey-meta">
-                    <span>11 lições</span><span aria-hidden="true">·</span><span>Gratuito</span>
+                    <span>{{ total_steps }} lições</span><span aria-hidden="true">·</span><span>Gratuito</span>
                 </div>
                 <form method="post">
                     {% csrf_token %}
@@ -162,7 +162,7 @@
                         </article>
                     {% endfor %}
                 </div>
-                <p class="reading-note">As miniaturas são ilustrações temáticas, exceto quando identificadas como capa. Os livros são sugestões opcionais, não recomendações de investimento. Os links levam a resultados de busca; confira formato, autoria, preço e disponibilidade antes de comprar. Não é necessário comprar os livros — consulte bibliotecas e outras opções de acesso.</p>
+                <p class="reading-note">As miniaturas são ilustrações temáticas, exceto quando identificadas como capa. Os livros são sugestões opcionais, não recomendações de investimento. Os links levam a resultados de busca; confira formato, autoria, preço e disponibilidade antes de comprar.</p>
             </section>
         {% endif %}
 

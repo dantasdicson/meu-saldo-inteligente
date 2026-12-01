@@ -355,6 +355,81 @@ TRILHAS = [
         ),
         'lessons': [
             {
+                'title': 'Juros compostos: juros sobre juros',
+                'image': 'images/lessons/fixed-income.svg',
+                'image_alt': 'Ilustração de um investimento de renda fixa',
+                'body': (
+                    'Nos juros compostos, cada novo cálculo considera o valor '
+                    'acumulado até aquele momento. Assim, os juros de um '
+                    'período também podem gerar juros nos períodos seguintes. '
+                    'O mesmo princípio pode aumentar o custo de uma dívida.'
+                ),
+                'sections': [
+                    {
+                        'title': 'Veja como o valor cresce',
+                        'body': (
+                            'Imagine R$ 100 rendendo 10% ao ano, sem novos '
+                            'depósitos. No primeiro ano, são R$ 10 de juros e '
+                            'o saldo chega a R$ 110. No segundo, os 10% são '
+                            'calculados sobre R$ 110: mais R$ 11, totalizando '
+                            'R$ 121. No terceiro, são R$ 12,10 de juros e o '
+                            'saldo chega a R$ 133,10. É um exemplo didático, '
+                            'com taxa fixa e sem impostos, custos ou inflação.'
+                        ),
+                    },
+                    {
+                        'title': 'Juros simples e compostos',
+                        'body': (
+                            'Nos juros simples, os 10% seriam sempre calculados '
+                            'sobre os R$ 100 iniciais: R$ 10 por ano, ou R$ 130 '
+                            'ao fim de três anos. Nos juros compostos, o total '
+                            'do exemplo é R$ 133,10, porque os juros de cada '
+                            'ano também entram na base do cálculo seguinte.'
+                        ),
+                    },
+                    {
+                        'title': 'A fórmula e o que observar',
+                        'body': (
+                            'Uma fórmula para esse exemplo é M = C × (1 + i)^t: '
+                            'M é o montante final, C é o valor inicial, i é a '
+                            'taxa por período em forma decimal e t é o número '
+                            'de períodos. A taxa e o tempo precisam usar a '
+                            'mesma unidade, como taxa anual e número de anos. '
+                            'Na vida real, depósitos, retiradas, taxas '
+                            'variáveis, impostos, custos e inflação mudam o '
+                            'resultado. Rentabilidade passada não garante '
+                            'retorno futuro.'
+                        ),
+                    },
+                    {
+                        'title': 'Também pode acontecer nas dívidas',
+                        'body': (
+                            'Quando juros são incorporados a uma dívida, novos '
+                            'juros podem incidir sobre o saldo maior. Antes de '
+                            'contratar crédito, confira o Custo Efetivo Total '
+                            '(CET), as taxas, o prazo e o valor total a pagar. '
+                            'Compare as condições e procure orientação se '
+                            'precisar.'
+                        ),
+                    },
+                ],
+                'activity': (
+                    'Use a Calculadora do Cidadão do Banco Central para '
+                    'simular um valor fictício por três períodos, com uma '
+                    'taxa hipotética. Observe que a simulação não prevê '
+                    'rendimentos reais nem considera automaticamente todas '
+                    'as condições de um produto financeiro.'
+                ),
+                'source_label': 'Banco Central: Calculadora do Cidadão',
+                'source_url': 'https://www.bcb.gov.br/meubc/calculadoradocidadao',
+                'related_sources': [
+                    {
+                        'label': 'CVM: materiais de educação do investidor',
+                        'url': 'https://www.gov.br/investidor/pt-br/educacional',
+                    },
+                ],
+            },
+            {
                 'title': 'CDB',
                 'image': 'images/lessons/fixed-income.svg',
                 'image_alt': 'Ilustração de um investimento de renda fixa',

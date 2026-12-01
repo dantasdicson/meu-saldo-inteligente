@@ -424,7 +424,30 @@ class LearningTrailTests(TestCase):
         self.assertContains(third_lesson, 'marque suas prioridades')
         self.assertNotContains(third_lesson, 'Bitcoin e criptoativos')
 
-        for _ in range(8):
+        for _ in range(4):
+            self.client.post(reverse('caixa:trilhas'), {'action': 'next'})
+
+        compound_interest_lesson = self.client.get(reverse('caixa:trilhas'))
+        self.assertContains(
+            compound_interest_lesson,
+            'Juros compostos: juros sobre juros',
+        )
+        self.assertContains(
+            compound_interest_lesson,
+            'No segundo, os 10% são calculados sobre R$ 110',
+        )
+        self.assertContains(compound_interest_lesson, 'M = C × (1 + i)^t')
+        self.assertContains(
+            compound_interest_lesson,
+            'Custo Efetivo Total',
+        )
+        self.assertContains(
+            compound_interest_lesson,
+            'Banco Central: Calculadora do Cidadão',
+        )
+        self.assertContains(compound_interest_lesson, 'LIÇÃO 7 DE 12')
+
+        for _ in range(5):
             self.client.post(reverse('caixa:trilhas'), {'action': 'next'})
 
         final_lesson = self.client.get(reverse('caixa:trilhas'))
@@ -441,7 +464,6 @@ class LearningTrailTests(TestCase):
         self.assertContains(completion, 'Os Segredos da Mente Milionária')
         self.assertContains(completion, 'T. Harv Eker')
         self.assertContains(completion, 'não garante riqueza')
-        self.assertContains(completion, 'Não é necessário comprar os livros')
         self.assertContains(completion, 'Pai Rico, Pai Pobre')
         self.assertContains(completion, 'Robert T. Kiyosaki')
         self.assertContains(completion, 'Do Mil ao Milhão: Sem Cortar o Cafezinho!')
